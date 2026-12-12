@@ -167,10 +167,10 @@ export default function App() {
   const lowStockItems = inventory.filter((i) => i.isLowStock);
 
   return (
-    <div className="min-h-screen bg-[#050507] text-zinc-100">
-      <div className="pointer-events-none fixed inset-x-0 top-0 h-72 bg-gradient-to-b from-amber-500/[0.06] via-transparent to-transparent" />
+    <div className="bg-hospitality-canvas min-h-screen text-zinc-100">
+      <div className="pointer-events-none fixed inset-x-0 top-0 h-80 bg-gradient-to-b from-amber-500/10 via-orange-500/[0.03] to-transparent" />
 
-      <header className="no-print sticky top-0 z-30 border-b border-white/10 bg-black/80 backdrop-blur-xl">
+      <header className="no-print sticky top-0 z-30 border-b border-white/10 bg-zinc-950/70 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-5 py-3.5">
           <div className="flex items-center gap-3.5">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-lg shadow-amber-500/20">

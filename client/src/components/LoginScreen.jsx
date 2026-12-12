@@ -163,8 +163,9 @@ export function LoginScreen({ onAuthSuccess }) {
   const PortalIcon = activePortal.icon;
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#050507] px-4 py-10 text-zinc-100">
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[38rem] -translate-x-1/2 rounded-full bg-amber-500/15 blur-[140px]" />
+    <div className="bg-hospitality-canvas relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-10 text-zinc-100">
+      <div className="pointer-events-none absolute -top-36 left-1/2 h-[28rem] w-[44rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-amber-500/25 via-orange-500/20 to-rose-500/20 blur-[140px]" />
+      <div className="pointer-events-none absolute -bottom-32 right-10 h-80 w-80 rounded-full bg-violet-600/15 blur-[130px]" />
 
       <div className="relative w-full max-w-2xl">
         <div className="mb-6 flex flex-col items-center text-center">

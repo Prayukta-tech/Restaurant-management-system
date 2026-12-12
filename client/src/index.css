@@ -7,7 +7,7 @@
 
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #050507;
+    background-color: #07070c;
     color: #f4f4f5;
   }
 
@@ -27,23 +27,38 @@
     background: #09090b;
   }
   ::-webkit-scrollbar-thumb {
-    background: #27272a;
+    background: #3f3f46;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #3f3f46;
+    background: #52525b;
   }
 }
 
+.bg-hospitality-canvas {
+  background-color: #07070c;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(245, 158, 11, 0.20) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 45% at 88% 12%, rgba(234, 88, 12, 0.16) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 45% at 50% 100%, rgba(139, 92, 246, 0.14) 0%, transparent 60%),
+    radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+  background-attachment: fixed;
+}
+
 .glass-panel {
-  background: linear-gradient(180deg, rgba(24, 24, 28, 0.9) 0%, rgba(14, 14, 17, 0.96) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  background: linear-gradient(180deg, rgba(28, 28, 36, 0.78) 0%, rgba(16, 16, 22, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 20px 44px -16px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
 }
 
 .input-dark {
-  background-color: #09090b;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(9, 9, 13, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: #f4f4f5;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -51,7 +66,7 @@
 .input-dark:focus {
   outline: none;
   border-color: #f59e0b;
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
 }
 
 .input-dark::placeholder {
