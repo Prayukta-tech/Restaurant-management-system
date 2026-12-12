@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Calendar, MessageSquareHeart, Receipt, Search, ShoppingBag, Star } from 'lucide-react';
+import { Calendar, MessageSquareHeart, Receipt, Search, ShoppingBag, Sparkles, Star } from 'lucide-react';
 import { api, formatINR } from '../api';
 import { ThermalInvoiceModal } from '../components/ThermalInvoiceModal';
 
@@ -109,16 +109,43 @@ export function CustomerPortalView({ user, menu, tables, orders, onRefresh, onNo
 
   return (
     <div className="space-y-6">
+      <div className="glass-panel relative overflow-hidden rounded-3xl p-7">
+        <div className="pointer-events-none absolute -right-12 -top-12 h-52 w-52 rounded-full bg-amber-500/15 blur-3xl" />
+        <div className="relative flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] font-bold text-amber-300">
+              <Sparkles className="h-3.5 w-3.5" /> Welcome, {user.name}
+            </span>
+            <h2 className="font-display mt-2.5 text-3xl font-bold text-white">
+              Artisanal Indian Cuisine, Crafted Fresh
+            </h2>
+            <p className="mt-1 text-sm text-zinc-400">
+              Browse our live kitchen menu, reserve a table, and track your order in real time.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-black/60 px-5 py-3 text-right">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+              Tables Free Right Now
+            </div>
+            <div className="font-mono text-2xl font-extrabold text-emerald-400">
+              {availableTables.length}
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+          <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
             <div className="flex flex-wrap gap-2">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setCategory(cat)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold ${
-                    category === cat ? 'bg-sky-600 text-white' : 'bg-stone-100 text-stone-700'
+                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                    category === cat
+                      ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white'
+                      : 'border border-white/10 bg-zinc-900 text-zinc-400 hover:text-white'
                   }`}
                 >
                   {cat}
@@ -126,9 +153,9 @@ export function CustomerPortalView({ user, menu, tables, orders, onRefresh, onNo
               ))}
             </div>
             <div className="relative min-w-52">
-              <Search className="absolute left-3 top-2.5 h-4 w-4 text-stone-400" />
+              <Search className="absolute left-3 top-2.5 h-4 w-4 text-zinc-500" />
               <input
-                className="w-full rounded-xl border border-stone-300 py-2 pl-9 pr-3 text-xs"
+                className="input-dark w-full rounded-xl py-2 pl-9 pr-3 text-xs"
                 placeholder="Search dishes..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -136,28 +163,28 @@ export function CustomerPortalView({ user, menu, tables, orders, onRefresh, onNo
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             {filteredMenu.map((item) => (
               <div
                 key={item.itemId}
-                className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-4 shadow-sm"
+                className="glass-panel flex flex-col justify-between rounded-2xl p-4 transition hover:border-amber-500/40"
               >
                 <div>
-                  <div className="flex justify-between text-xs text-stone-500">
+                  <div className="flex justify-between text-xs text-zinc-400">
                     <span>{item.category}</span>
-                    <span className="font-mono">{item.itemCode}</span>
+                    <span className="font-mono text-zinc-500">{item.itemCode}</span>
                   </div>
-                  <h4 className="mt-1 text-sm font-bold text-stone-900">{item.itemName}</h4>
-                  <p className="mt-1 text-xs text-stone-500">{item.description}</p>
+                  <h4 className="mt-1.5 text-base font-bold text-white">{item.itemName}</h4>
+                  <p className="mt-1 text-xs leading-relaxed text-zinc-400">{item.description}</p>
                 </div>
-                <div className="mt-3 flex items-center justify-between border-t border-stone-100 pt-2.5">
-                  <span className="font-mono text-sm font-extrabold text-stone-900">
+                <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
+                  <span className="font-mono text-sm font-extrabold text-amber-400">
                     {formatINR(item.price)}
                   </span>
                   <button
                     disabled={!item.available}
                     onClick={() => addToCart(item)}
-                    className="rounded-xl bg-sky-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-sky-700 disabled:bg-stone-300"
+                    className="rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-3.5 py-1.5 text-xs font-bold text-white transition hover:brightness-110 disabled:bg-zinc-800 disabled:text-zinc-500"
                   >
                     {item.available ? 'Add to Order' : 'Sold Out'}
                   </button>
@@ -168,13 +195,13 @@ export function CustomerPortalView({ user, menu, tables, orders, onRefresh, onNo
         </div>
 
         <div className="space-y-5 lg:col-span-4">
-          <form onSubmit={placeSelfOrder} className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-            <h3 className="mb-3 flex items-center gap-2 text-base font-bold">
-              <ShoppingBag className="h-4 w-4 text-sky-600" /> Self-Service Cart
+          <form onSubmit={placeSelfOrder} className="glass-panel rounded-2xl p-5">
+            <h3 className="mb-3 flex items-center gap-2 text-base font-bold text-white">
+              <ShoppingBag className="h-4 w-4 text-amber-400" /> Self-Service Cart
             </h3>
             <div className="mb-3 grid grid-cols-2 gap-2">
               <select
-                className="rounded-xl border border-stone-300 px-2.5 py-2 text-xs font-semibold"
+                className="input-dark rounded-xl px-2.5 py-2 text-xs font-semibold"
                 value={orderType}
                 onChange={(e) => setOrderType(e.target.value)}
               >
@@ -183,7 +210,7 @@ export function CustomerPortalView({ user, menu, tables, orders, onRefresh, onNo
               </select>
               {orderType === 'DINE_IN' && (
                 <select
-                  className="rounded-xl border border-stone-300 px-2.5 py-2 text-xs font-semibold"
+                  className="input-dark rounded-xl px-2.5 py-2 text-xs font-semibold"
                   value={tableId}
                   onChange={(e) => setTableId(e.target.value)}
                   required
@@ -199,20 +226,22 @@ export function CustomerPortalView({ user, menu, tables, orders, onRefresh, onNo
             </div>
 
             {cart.length === 0 ? (
-              <p className="py-6 text-center text-xs text-stone-400">Your cart is empty.</p>
+              <p className="py-6 text-center text-xs text-zinc-500">Your cart is empty.</p>
             ) : (
-              <div className="space-y-2 border-y border-stone-100 py-3 text-xs">
+              <div className="space-y-2 border-y border-white/10 py-3 text-xs">
                 {cart.map((c) => (
-                  <div key={c.itemId} className="flex justify-between">
+                  <div key={c.itemId} className="flex justify-between text-zinc-300">
                     <span>
-                      {c.quantity}x {c.itemName}
+                      <strong className="text-white">{c.quantity}x</strong> {c.itemName}
                     </span>
-                    <span className="font-mono font-semibold">{formatINR(c.price * c.quantity)}</span>
+                    <span className="font-mono font-semibold text-white">
+                      {formatINR(c.price * c.quantity)}
+                    </span>
                   </div>
                 ))}
-                <div className="flex justify-between pt-2 font-bold text-stone-900">
+                <div className="flex justify-between pt-2 font-bold text-white">
                   <span>Total (incl. 5% GST)</span>
-                  <span className="font-mono">{formatINR(totalWithGst)}</span>
+                  <span className="font-mono text-amber-400">{formatINR(totalWithGst)}</span>
                 </div>
               </div>
             )}
@@ -220,19 +249,19 @@ export function CustomerPortalView({ user, menu, tables, orders, onRefresh, onNo
             <button
               type="submit"
               disabled={cart.length === 0}
-              className="mt-3 w-full rounded-xl bg-sky-600 py-2.5 text-xs font-bold text-white hover:bg-sky-700 disabled:opacity-50"
+              className="mt-3 w-full rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 py-2.5 text-xs font-bold text-white hover:brightness-110 disabled:opacity-45"
             >
               Place Order Now
             </button>
           </form>
 
-          <form onSubmit={bookTable} className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-            <h3 className="mb-3 flex items-center gap-2 text-base font-bold">
-              <Calendar className="h-4 w-4 text-amber-600" /> Reserve a Table ({availableTables.length} free)
+          <form onSubmit={bookTable} className="glass-panel rounded-2xl p-5">
+            <h3 className="mb-3 flex items-center gap-2 text-base font-bold text-white">
+              <Calendar className="h-4 w-4 text-amber-400" /> Reserve a Table ({availableTables.length} free)
             </h3>
             <div className="space-y-2.5 text-xs">
               <input
-                className="w-full rounded-xl border border-stone-300 px-3 py-2"
+                className="input-dark w-full rounded-xl px-3 py-2"
                 placeholder="Phone"
                 value={resForm.customerPhone}
                 onChange={(e) => setResForm({ ...resForm, customerPhone: e.target.value })}
@@ -242,13 +271,13 @@ export function CustomerPortalView({ user, menu, tables, orders, onRefresh, onNo
                 <input
                   type="number"
                   min="1"
-                  className="rounded-xl border border-stone-300 px-3 py-2"
+                  className="input-dark rounded-xl px-3 py-2"
                   value={resForm.partySize}
                   onChange={(e) => setResForm({ ...resForm, partySize: e.target.value })}
                   required
                 />
                 <select
-                  className="rounded-xl border border-stone-300 px-3 py-2"
+                  className="input-dark rounded-xl px-3 py-2"
                   value={resForm.tableId || availableTables[0]?.tableId || ''}
                   onChange={(e) => setResForm({ ...resForm, tableId: e.target.value })}
                   required
@@ -262,7 +291,7 @@ export function CustomerPortalView({ user, menu, tables, orders, onRefresh, onNo
               </div>
               <input
                 type="datetime-local"
-                className="w-full rounded-xl border border-stone-300 px-3 py-2"
+                className="input-dark w-full rounded-xl px-3 py-2"
                 value={resForm.reservationTime}
                 onChange={(e) => setResForm({ ...resForm, reservationTime: e.target.value })}
                 required
@@ -270,7 +299,7 @@ export function CustomerPortalView({ user, menu, tables, orders, onRefresh, onNo
               <button
                 type="submit"
                 disabled={availableTables.length === 0}
-                className="w-full rounded-xl bg-amber-600 py-2 font-bold text-white hover:bg-amber-700"
+                className="w-full rounded-xl border border-white/15 bg-zinc-900 py-2.5 font-bold text-white hover:bg-zinc-800"
               >
                 Book Reservation
               </button>
@@ -280,28 +309,28 @@ export function CustomerPortalView({ user, menu, tables, orders, onRefresh, onNo
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-          <h3 className="mb-3 text-base font-bold">Live Order Tracker ({orders.length})</h3>
+        <div className="glass-panel rounded-2xl p-6">
+          <h3 className="mb-3 text-base font-bold text-white">Live Order Tracker ({orders.length})</h3>
           {orders.length === 0 ? (
-            <p className="text-xs text-stone-400">Place an order above to watch live kitchen progress.</p>
+            <p className="text-xs text-zinc-500">Place an order above to watch live kitchen progress.</p>
           ) : (
             <div className="space-y-3">
               {orders.map((ord) => (
-                <div key={ord.orderId} className="rounded-xl border border-stone-200 bg-stone-50 p-3 text-xs">
+                <div key={ord.orderId} className="rounded-2xl border border-white/10 bg-black/60 p-3.5 text-xs">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono font-bold">{ord.orderNumber}</span>
-                    <span className="rounded-full bg-sky-100 px-2.5 py-0.5 font-bold text-sky-800">
+                    <span className="font-mono font-bold text-white">{ord.orderNumber}</span>
+                    <span className="rounded-full border border-sky-500/30 bg-sky-500/15 px-2.5 py-0.5 font-bold text-sky-300">
                       {ord.status}
                     </span>
                   </div>
-                  <div className="mt-1 text-stone-600">
+                  <div className="mt-1 text-zinc-400">
                     {ord.items.map((i) => `${i.quantity}x ${i.itemName}`).join(', ')}
                   </div>
-                  <div className="mt-2 flex items-center justify-between">
-                    <span className="font-mono font-bold">{formatINR(ord.totalAmount)}</span>
+                  <div className="mt-2.5 flex items-center justify-between">
+                    <span className="font-mono font-bold text-amber-400">{formatINR(ord.totalAmount)}</span>
                     <button
                       onClick={() => viewReceipt(ord.orderId)}
-                      className="inline-flex items-center gap-1 rounded-lg bg-stone-900 px-2.5 py-1 font-semibold text-white"
+                      className="inline-flex items-center gap-1 rounded-xl border border-white/15 bg-zinc-900 px-3 py-1 font-semibold text-white hover:bg-zinc-800"
                     >
                       <Receipt className="h-3 w-3" /> Digital Invoice
                     </button>
@@ -312,9 +341,9 @@ export function CustomerPortalView({ user, menu, tables, orders, onRefresh, onNo
           )}
         </div>
 
-        <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-          <h3 className="mb-3 flex items-center gap-2 text-base font-bold">
-            <MessageSquareHeart className="h-4 w-4 text-rose-600" /> Dining Feedback
+        <div className="glass-panel rounded-2xl p-6">
+          <h3 className="mb-3 flex items-center gap-2 text-base font-bold text-white">
+            <MessageSquareHeart className="h-4 w-4 text-rose-400" /> Dining Feedback
           </h3>
           <form onSubmit={submitReview} className="mb-4 space-y-2.5">
             <div className="flex items-center gap-1.5">
@@ -327,16 +356,16 @@ export function CustomerPortalView({ user, menu, tables, orders, onRefresh, onNo
                 >
                   <Star
                     className={`h-5 w-5 ${
-                      star <= rating ? 'fill-amber-400 text-amber-500' : 'text-stone-300'
+                      star <= rating ? 'fill-amber-400 text-amber-400' : 'text-zinc-700'
                     }`}
                   />
                 </button>
               ))}
-              <span className="ml-2 text-xs font-semibold text-stone-600">{rating}/5 Stars</span>
+              <span className="ml-2 text-xs font-semibold text-zinc-400">{rating}/5 Stars</span>
             </div>
             <textarea
               rows={2}
-              className="w-full rounded-xl border border-stone-300 p-2.5 text-xs"
+              className="input-dark w-full rounded-xl p-2.5 text-xs"
               placeholder="Share your dining experience..."
               value={comment}
               onChange={(e) => setComment(e.target.value)}
@@ -344,7 +373,7 @@ export function CustomerPortalView({ user, menu, tables, orders, onRefresh, onNo
             />
             <button
               type="submit"
-              className="rounded-xl bg-stone-900 px-4 py-2 text-xs font-bold text-white hover:bg-stone-800"
+              className="rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-4 py-2 text-xs font-bold text-white hover:brightness-110"
             >
               Submit Feedback
             </button>
@@ -352,12 +381,12 @@ export function CustomerPortalView({ user, menu, tables, orders, onRefresh, onNo
 
           <div className="space-y-2">
             {feedbackList.slice(0, 4).map((f) => (
-              <div key={f.feedbackId} className="rounded-xl bg-stone-50 p-3 text-xs">
-                <div className="flex items-center justify-between font-bold">
+              <div key={f.feedbackId} className="rounded-xl border border-white/10 bg-black/60 p-3 text-xs">
+                <div className="flex items-center justify-between font-bold text-white">
                   <span>{f.customerName || 'Guest'}</span>
-                  <span className="text-amber-600">{'★'.repeat(f.rating)}</span>
+                  <span className="text-amber-400">{'★'.repeat(f.rating)}</span>
                 </div>
-                <p className="mt-1 text-stone-600">{f.comment}</p>
+                <p className="mt-1 text-zinc-400">{f.comment}</p>
               </div>
             ))}
           </div>

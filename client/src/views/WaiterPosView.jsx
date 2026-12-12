@@ -133,16 +133,16 @@ export function WaiterPosView({ menu, tables, orders, initialTableId, onRefresh,
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-7 xl:col-span-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+          <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
             <div className="flex flex-wrap gap-2">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setCategory(cat)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                     category === cat
-                      ? 'bg-amber-600 text-white'
-                      : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                      ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow'
+                      : 'border border-white/10 bg-zinc-900 text-zinc-400 hover:text-white'
                   }`}
                 >
                   {cat}
@@ -150,9 +150,9 @@ export function WaiterPosView({ menu, tables, orders, initialTableId, onRefresh,
               ))}
             </div>
             <div className="relative min-w-56 flex-1 sm:flex-initial">
-              <Search className="absolute left-3 top-2.5 h-4 w-4 text-stone-400" />
+              <Search className="absolute left-3 top-2.5 h-4 w-4 text-zinc-500" />
               <input
-                className="w-full rounded-xl border border-stone-300 py-2 pl-9 pr-3 text-xs font-medium focus:border-amber-500 focus:outline-none"
+                className="input-dark w-full rounded-xl py-2 pl-9 pr-3 text-xs font-medium"
                 placeholder="Search code or dish..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -160,36 +160,46 @@ export function WaiterPosView({ menu, tables, orders, initialTableId, onRefresh,
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
             {filteredMenu.map((item) => (
               <button
                 key={item.itemId}
                 type="button"
                 disabled={!item.available}
                 onClick={() => addItem(item)}
-                className={`flex flex-col justify-between rounded-2xl border p-4 text-left shadow-sm transition ${
+                className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
                   item.available
-                    ? 'border-stone-200 bg-white hover:border-amber-500 hover:shadow-md'
-                    : 'cursor-not-allowed border-stone-200 bg-stone-100 opacity-55'
+                    ? 'border-white/10 bg-zinc-950/90 hover:-translate-y-0.5 hover:border-amber-500/60 hover:bg-zinc-900'
+                    : 'cursor-not-allowed border-white/5 bg-zinc-950/40 opacity-45'
                 }`}
               >
                 <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="font-mono text-[11px] font-bold text-stone-400">{item.itemCode}</span>
-                    <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold text-stone-600">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] font-bold text-zinc-400">
+                      {item.itemCode}
+                    </span>
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                       {item.category}
                     </span>
                   </div>
-                  <h4 className="mt-1 text-sm font-bold text-stone-900">{item.itemName}</h4>
-                  <p className="mt-1 line-clamp-2 text-xs text-stone-500">{item.description}</p>
+                  <h4 className="mt-2.5 text-sm font-bold text-white group-hover:text-amber-300">
+                    {item.itemName}
+                  </h4>
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-400">{item.description}</p>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between border-t border-stone-100 pt-2.5">
-                  <span className="font-mono text-sm font-extrabold text-amber-700">
+                <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
+                  <span className="font-mono text-sm font-extrabold text-amber-400">
                     {formatINR(item.price)}
                   </span>
-                  <span className={`text-[11px] font-bold ${item.available ? 'text-emerald-600' : 'text-rose-600'}`}>
-                    {item.available ? '+ Add to KOT' : '86 / Sold Out'}
+                  <span
+                    className={`rounded-lg px-2.5 py-1 text-[11px] font-bold ${
+                      item.available
+                        ? 'bg-emerald-500/15 text-emerald-300 group-hover:bg-amber-500 group-hover:text-white'
+                        : 'bg-rose-500/15 text-rose-300'
+                    }`}
+                  >
+                    {item.available ? '+ Add KOT' : 'Sold Out'}
                   </span>
                 </div>
               </button>
@@ -199,17 +209,17 @@ export function WaiterPosView({ menu, tables, orders, initialTableId, onRefresh,
 
         <form
           onSubmit={submitOrder}
-          className="flex flex-col rounded-2xl border border-stone-200 bg-white p-5 shadow-md lg:sticky lg:top-6 lg:col-span-5 xl:col-span-4"
+          className="glass-panel flex flex-col rounded-3xl p-5 lg:sticky lg:top-24 lg:col-span-5 xl:col-span-4"
         >
-          <div className="mb-4 flex items-center justify-between border-b border-stone-200 pb-3">
-            <h3 className="flex items-center gap-2 text-base font-extrabold text-stone-900">
-              <ShoppingBasket className="h-5 w-5 text-amber-600" /> Active Order Basket
+          <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3.5">
+            <h3 className="flex items-center gap-2 text-base font-extrabold text-white">
+              <ShoppingBasket className="h-5 w-5 text-amber-400" /> Active Order Ticket
             </h3>
             {cart.length > 0 && (
               <button
                 type="button"
                 onClick={() => setCart([])}
-                className="text-xs font-semibold text-rose-600 hover:underline"
+                className="text-xs font-semibold text-rose-400 hover:underline"
               >
                 Clear
               </button>
@@ -218,11 +228,11 @@ export function WaiterPosView({ menu, tables, orders, initialTableId, onRefresh,
 
           <div className="mb-3 grid grid-cols-2 gap-2.5">
             <div>
-              <label className="mb-1 block text-[11px] font-bold uppercase text-stone-500">
+              <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                 Order Type
               </label>
               <select
-                className="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs font-semibold"
+                className="input-dark w-full rounded-xl px-3 py-2 text-xs font-semibold"
                 value={orderType}
                 onChange={(e) => setOrderType(e.target.value)}
               >
@@ -232,11 +242,11 @@ export function WaiterPosView({ menu, tables, orders, initialTableId, onRefresh,
             </div>
             {orderType === 'DINE_IN' && (
               <div>
-                <label className="mb-1 block text-[11px] font-bold uppercase text-stone-500">
+                <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                   Table
                 </label>
                 <select
-                  className="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs font-semibold"
+                  className="input-dark w-full rounded-xl px-3 py-2 text-xs font-semibold"
                   value={tableId}
                   onChange={(e) => setTableId(e.target.value)}
                 >
@@ -253,61 +263,62 @@ export function WaiterPosView({ menu, tables, orders, initialTableId, onRefresh,
 
           <div className="mb-4 grid grid-cols-2 gap-2.5">
             <input
-              className="rounded-xl border border-stone-300 px-3 py-2 text-xs"
+              className="input-dark rounded-xl px-3 py-2 text-xs"
               placeholder="Guest Name (optional)"
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
             />
             <input
-              className="rounded-xl border border-stone-300 px-3 py-2 text-xs"
+              className="input-dark rounded-xl px-3 py-2 text-xs"
               placeholder="Phone (loyalty)"
               value={customerPhone}
               onChange={(e) => setCustomerPhone(e.target.value)}
             />
           </div>
 
-          <div className="max-h-72 space-y-3 overflow-y-auto border-y border-stone-200 py-3">
+          <div className="max-h-72 space-y-2.5 overflow-y-auto border-y border-white/10 py-3">
             {cart.length === 0 ? (
-              <p className="py-8 text-center text-xs text-stone-400">
+              <p className="py-8 text-center text-xs text-zinc-500">
                 Tap dishes from the menu to assemble a Kitchen Order Ticket (KOT).
               </p>
             ) : (
               cart.map((line) => (
-                <div key={line.itemId} className="rounded-xl bg-stone-50 p-2.5">
+                <div key={line.itemId} className="rounded-2xl border border-white/10 bg-black/60 p-3">
                   <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-xs font-bold text-stone-900">{line.itemName}</div>
-                      <div className="font-mono text-[11px] text-stone-500">
-                        {formatINR(line.price)} x {line.quantity} = {formatINR(line.price * line.quantity)}
+                      <div className="truncate text-xs font-bold text-white">{line.itemName}</div>
+                      <div className="font-mono text-[11px] text-zinc-400">
+                        {formatINR(line.price)} x {line.quantity} ={' '}
+                        <span className="text-amber-400">{formatINR(line.price * line.quantity)}</span>
                       </div>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
                         onClick={() => updateQty(line.itemId, -1)}
-                        className="rounded-lg border border-stone-300 bg-white p-1 hover:bg-stone-100"
+                        className="rounded-lg border border-white/10 bg-zinc-900 p-1 text-zinc-200 hover:bg-zinc-800"
                       >
                         <Minus className="h-3 w-3" />
                       </button>
-                      <span className="w-5 text-center font-mono text-xs font-bold">{line.quantity}</span>
+                      <span className="w-5 text-center font-mono text-xs font-bold text-white">{line.quantity}</span>
                       <button
                         type="button"
                         onClick={() => updateQty(line.itemId, 1)}
-                        className="rounded-lg border border-stone-300 bg-white p-1 hover:bg-stone-100"
+                        className="rounded-lg border border-white/10 bg-zinc-900 p-1 text-zinc-200 hover:bg-zinc-800"
                       >
                         <Plus className="h-3 w-3" />
                       </button>
                       <button
                         type="button"
                         onClick={() => updateQty(line.itemId, -line.quantity)}
-                        className="rounded-lg bg-rose-100 p-1 text-rose-700 hover:bg-rose-200"
+                        className="rounded-lg bg-rose-500/15 p-1 text-rose-400 hover:bg-rose-500/25"
                       >
                         <Trash2 className="h-3 w-3" />
                       </button>
                     </div>
                   </div>
                   <input
-                    className="mt-2 w-full rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-[11px]"
+                    className="input-dark mt-2 w-full rounded-lg px-2.5 py-1 text-[11px]"
                     placeholder="Kitchen note (e.g., Less spicy, No onion)..."
                     value={line.notes}
                     onChange={(e) => updateNote(line.itemId, e.target.value)}
@@ -318,28 +329,28 @@ export function WaiterPosView({ menu, tables, orders, initialTableId, onRefresh,
           </div>
 
           <div className="my-4 space-y-1.5 text-xs">
-            <div className="flex justify-between text-stone-600">
+            <div className="flex justify-between text-zinc-400">
               <span>Subtotal</span>
-              <span className="font-mono">{formatINR(subtotal)}</span>
+              <span className="font-mono text-zinc-200">{formatINR(subtotal)}</span>
             </div>
-            <div className="flex justify-between text-stone-600">
+            <div className="flex justify-between text-zinc-400">
               <span>CGST (2.5%)</span>
-              <span className="font-mono">{formatINR(cgst)}</span>
+              <span className="font-mono text-zinc-200">{formatINR(cgst)}</span>
             </div>
-            <div className="flex justify-between text-stone-600">
+            <div className="flex justify-between text-zinc-400">
               <span>SGST (2.5%)</span>
-              <span className="font-mono">{formatINR(sgst)}</span>
+              <span className="font-mono text-zinc-200">{formatINR(sgst)}</span>
             </div>
-            <div className="flex justify-between border-t border-stone-200 pt-2 text-sm font-extrabold text-stone-900">
+            <div className="flex justify-between border-t border-white/10 pt-2.5 text-sm font-extrabold text-white">
               <span>Estimated Total</span>
-              <span className="font-mono">{formatINR(grandTotal)}</span>
+              <span className="font-mono text-amber-400">{formatINR(grandTotal)}</span>
             </div>
           </div>
 
           <button
             type="submit"
             disabled={submitting || cart.length === 0}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-600 py-3 text-xs font-extrabold uppercase tracking-wide text-white shadow-lg transition hover:bg-amber-700 disabled:opacity-50"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 py-3 text-xs font-extrabold uppercase tracking-wide text-white shadow-lg shadow-amber-500/20 transition hover:brightness-110 disabled:opacity-45"
           >
             <Send className="h-4 w-4" />
             {submitting ? 'Sending KOT...' : 'Confirm & Send KOT to Kitchen'}
@@ -347,36 +358,36 @@ export function WaiterPosView({ menu, tables, orders, initialTableId, onRefresh,
         </form>
       </div>
 
-      <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-        <h3 className="mb-4 text-base font-bold text-stone-900">
+      <div className="glass-panel rounded-2xl p-6">
+        <h3 className="mb-4 text-base font-bold text-white">
           Open Floor Orders ({activeOrders.length})
         </h3>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {activeOrders.map((order) => (
-            <div key={order.orderId} className="rounded-2xl border border-stone-200 bg-stone-50 p-4">
+            <div key={order.orderId} className="rounded-2xl border border-white/10 bg-black/60 p-4">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-sm font-extrabold">{order.orderNumber}</span>
-                <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+                <span className="font-mono text-sm font-extrabold text-white">{order.orderNumber}</span>
+                <span className="rounded-full border border-amber-500/30 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
                   {order.status}
                 </span>
               </div>
-              <div className="mt-1 text-xs text-stone-600">
+              <div className="mt-1 text-xs text-zinc-400">
                 {order.tableNumber ? `Table ${order.tableNumber}` : 'Takeaway'} ·{' '}
                 {order.customerName || 'Walk-in'}
               </div>
 
-              <div className="mt-3 space-y-1.5 border-t border-stone-200 pt-2.5 text-xs">
+              <div className="mt-3 space-y-1.5 border-t border-white/10 pt-2.5 text-xs">
                 {order.items.map((item) => (
-                  <div key={item.orderItemId} className="flex items-center justify-between gap-2">
-                    <span className={item.itemStatus === 'CANCELLED' ? 'line-through opacity-50' : ''}>
-                      <strong>{item.quantity}x</strong> {item.itemName}{' '}
-                      <span className="text-[10px] font-semibold text-stone-500">[{item.itemStatus}]</span>
+                  <div key={item.orderItemId} className="flex items-center justify-between gap-2 text-zinc-300">
+                    <span className={item.itemStatus === 'CANCELLED' ? 'line-through opacity-45' : ''}>
+                      <strong className="text-white">{item.quantity}x</strong> {item.itemName}{' '}
+                      <span className="text-[10px] font-semibold text-zinc-500">[{item.itemStatus}]</span>
                     </span>
                     {['QUEUED', 'COOKING'].includes(item.itemStatus) && (
                       <button
                         onClick={() => cancelItemBeforeReady(order.orderId, item.orderItemId)}
                         title="Cancel before ready"
-                        className="text-rose-600 hover:text-rose-800"
+                        className="text-rose-400 hover:text-rose-300"
                       >
                         <XCircle className="h-3.5 w-3.5" />
                       </button>
@@ -385,12 +396,12 @@ export function WaiterPosView({ menu, tables, orders, initialTableId, onRefresh,
                 ))}
               </div>
 
-              <div className="mt-3 flex items-center justify-between border-t border-stone-200 pt-2.5">
-                <span className="font-mono text-sm font-bold">{formatINR(order.totalAmount)}</span>
+              <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5">
+                <span className="font-mono text-sm font-bold text-amber-400">{formatINR(order.totalAmount)}</span>
                 {order.status === 'READY' && (
                   <button
                     onClick={() => markServed(order.orderId)}
-                    className="rounded-lg bg-emerald-600 px-3 py-1 text-xs font-bold text-white hover:bg-emerald-700"
+                    className="rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500"
                   >
                     Mark Served
                   </button>

@@ -1,94 +1,66 @@
 @import "tailwindcss";
 
 @layer base {
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #000000;
-    color: #f5f5f4;
+  :root {
+    color-scheme: dark;
   }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #050507;
+    color: #f4f4f5;
+  }
+
+  .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
   .font-mono {
     font-family: 'JetBrains Mono', monospace;
   }
-  input,
-  select,
-  textarea {
-    background-color: #18181b;
-    color: #f5f5f4;
-    border-color: #3f3f46;
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
   }
-  input::placeholder,
-  textarea::placeholder {
-    color: #71717a;
+  ::-webkit-scrollbar-track {
+    background: #09090b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
   }
 }
 
-/* Dark / Pure Black Operational POS Theme across all views */
-.bg-white:not(.thermal-receipt):not(.thermal-receipt *) {
-  background-color: #111216 !important;
-  color: #f5f5f4;
+.glass-panel {
+  background: linear-gradient(180deg, rgba(24, 24, 28, 0.9) 0%, rgba(14, 14, 17, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
-.bg-white\/80 {
-  background-color: rgba(17, 18, 22, 0.85) !important;
-  color: #f5f5f4;
+.input-dark {
+  background-color: #09090b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f4f4f5;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.bg-stone-50:not(.thermal-receipt):not(.thermal-receipt *) {
-  background-color: #18181d !important;
-  color: #e7e5e4;
+.input-dark:focus {
+  outline: none;
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
 }
 
-.bg-stone-100:not(.thermal-receipt) {
-  background-color: #202127 !important;
-  color: #e7e5e4;
-}
-
-.bg-stone-200\/70 {
-  background-color: #14151a !important;
-}
-
-.bg-stone-200 {
-  background-color: #27272f !important;
-  color: #f5f5f4;
-}
-
-.bg-amber-50 {
-  background-color: rgba(180, 83, 9, 0.22) !important;
-}
-
-.bg-rose-50 {
-  background-color: rgba(190, 18, 60, 0.2) !important;
-}
-
-.bg-emerald-50 {
-  background-color: rgba(4, 120, 87, 0.2) !important;
-}
-
-.border-stone-200,
-.border-stone-100,
-.border-stone-300,
-.divide-stone-100 > :not(:last-child) {
-  border-color: #27272e !important;
-}
-
-.text-stone-900:not(.thermal-receipt):not(.thermal-receipt *),
-.text-stone-800:not(.thermal-receipt):not(.thermal-receipt *) {
-  color: #f5f5f4 !important;
-}
-
-.text-stone-700:not(.thermal-receipt):not(.thermal-receipt *),
-.text-stone-600:not(.thermal-receipt):not(.thermal-receipt *) {
-  color: #d4d4d8 !important;
-}
-
-.text-stone-500:not(.thermal-receipt):not(.thermal-receipt *),
-.text-stone-400:not(.thermal-receipt):not(.thermal-receipt *) {
-  color: #a1a1aa !important;
+.input-dark::placeholder {
+  color: #71717a;
 }
 
 .thermal-receipt {
   background-color: #faf9f5 !important;
-  color: #1c1917 !important;
+  color: #18181b !important;
 }
 
 @media print {

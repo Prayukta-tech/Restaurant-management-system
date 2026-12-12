@@ -13,8 +13,10 @@ function ElapsedTimer({ since }) {
   const urgent = mins >= 15;
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[11px] font-bold ${
-        urgent ? 'bg-rose-600 text-white' : 'bg-stone-800 text-stone-200'
+      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-bold ${
+        urgent
+          ? 'animate-pulse border-rose-500/50 bg-rose-500/20 text-rose-300'
+          : 'border-white/10 bg-zinc-900 text-zinc-300'
       }`}
     >
       <Clock className="h-3 w-3" /> {mins}m
@@ -23,9 +25,27 @@ function ElapsedTimer({ since }) {
 }
 
 const COLUMNS = [
-  { status: 'CONFIRMED', label: 'QUEUED (New KOT)', accent: 'border-amber-500', btnLabel: 'Start Cooking' },
-  { status: 'PREPARING', label: 'COOKING (Active)', accent: 'border-sky-500', btnLabel: 'Mark Ready' },
-  { status: 'READY', label: 'READY FOR PICKUP', accent: 'border-emerald-500', btnLabel: 'Bump / Served' },
+  {
+    status: 'CONFIRMED',
+    label: 'QUEUED (New KOT)',
+    accent: 'border-t-amber-500',
+    badge: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+    btnLabel: 'Start Cooking',
+  },
+  {
+    status: 'PREPARING',
+    label: 'COOKING (Active)',
+    accent: 'border-t-sky-500',
+    badge: 'bg-sky-500/20 text-sky-300 border-sky-500/30',
+    btnLabel: 'Mark Ready',
+  },
+  {
+    status: 'READY',
+    label: 'READY FOR PICKUP',
+    accent: 'border-t-emerald-500',
+    badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+    btnLabel: 'Bump / Served',
+  },
 ];
 
 export function KitchenKdsView({ tickets, lowStockItems, onRefresh, onNotify }) {
@@ -51,29 +71,29 @@ export function KitchenKdsView({ tickets, lowStockItems, onRefresh, onNotify }) 
   return (
     <div className="space-y-5">
       {lowStockItems.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-900">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-500/35 bg-rose-950/40 px-4 py-3 text-xs text-rose-200">
           <div className="flex items-center gap-2 font-bold">
-            <AlertTriangle className="h-4 w-4 text-rose-600" />
+            <AlertTriangle className="h-4 w-4 text-rose-400" />
             Low-Stock Kitchen Alerts:
-            <span className="font-normal">
+            <span className="font-normal text-rose-100">
               {lowStockItems.map((i) => `${i.itemName} (${i.stockQuantity} ${i.unit})`).join(' · ')}
             </span>
           </div>
         </div>
       )}
 
-      <div className="flex items-center justify-between">
+      <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
         <div>
-          <h3 className="flex items-center gap-2 text-lg font-extrabold text-stone-900">
-            <ChefHat className="h-5 w-5 text-amber-600" /> Live Kitchen Display System (KDS)
+          <h3 className="flex items-center gap-2 text-lg font-extrabold text-white">
+            <ChefHat className="h-5 w-5 text-amber-400" /> Live Kitchen Display System (KDS)
           </h3>
-          <p className="text-xs text-stone-500">
-            Real-time Socket.io KOT stream · Tap an item or bump the entire ticket
+          <p className="text-xs text-zinc-400">
+            Real-time Socket.io KOT stream · Tap an item stage or bump the entire ticket
           </p>
         </div>
         <button
           onClick={onRefresh}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold hover:bg-stone-50"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-zinc-900 px-3.5 py-2 text-xs font-bold text-zinc-200 hover:bg-zinc-800"
         >
           <RefreshCw className="h-3.5 w-3.5" /> Sync KDS
         </button>
@@ -83,53 +103,56 @@ export function KitchenKdsView({ tickets, lowStockItems, onRefresh, onNotify }) 
         {COLUMNS.map((col) => {
           const list = tickets.filter((t) => t.status === col.status);
           return (
-            <div key={col.status} className="flex min-h-[460px] flex-col gap-3 rounded-2xl bg-stone-200/70 p-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-stone-800">
+            <div
+              key={col.status}
+              className="flex min-h-[480px] flex-col gap-3 rounded-3xl border border-white/10 bg-zinc-950/75 p-4"
+            >
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-zinc-200">
                   {col.label}
                 </span>
-                <span className="rounded-full bg-stone-900 px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+                <span className={`rounded-full border px-2.5 py-0.5 font-mono text-xs font-bold ${col.badge}`}>
                   {list.length}
                 </span>
               </div>
 
               {list.length === 0 ? (
-                <div className="flex flex-1 items-center justify-center text-xs font-medium text-stone-500">
+                <div className="flex flex-1 items-center justify-center text-xs font-medium text-zinc-500">
                   No tickets in {col.status}
                 </div>
               ) : (
                 list.map((ticket) => (
                   <div
                     key={ticket.orderId}
-                    className={`rounded-2xl border-t-4 bg-white p-4 shadow-sm ${col.accent}`}
+                    className={`glass-panel rounded-2xl border-t-4 p-4 ${col.accent}`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-sm font-extrabold text-stone-900">
+                      <span className="font-mono text-sm font-extrabold text-white">
                         {ticket.orderNumber}
                       </span>
                       <ElapsedTimer since={ticket.orderDatetime} />
                     </div>
-                    <div className="mt-1 flex items-center justify-between text-xs text-stone-500">
-                      <span className="font-semibold text-stone-700">
+                    <div className="mt-1 flex items-center justify-between text-xs text-zinc-400">
+                      <span className="font-semibold text-amber-300">
                         {ticket.tableNumber ? `Table ${ticket.tableNumber}` : 'TAKEAWAY'}
                       </span>
                       <span>{ticket.customerName || 'Guest'}</span>
                     </div>
 
-                    <div className="my-3 space-y-2 border-y border-stone-100 py-3">
+                    <div className="my-3 space-y-2 border-y border-white/10 py-3">
                       {ticket.items
                         .filter((i) => i.itemStatus !== 'CANCELLED')
                         .map((item) => (
                           <div
                             key={item.orderItemId}
-                            className="flex items-start justify-between gap-2 rounded-xl bg-stone-50 p-2 text-xs"
+                            className="flex items-start justify-between gap-2 rounded-xl border border-white/10 bg-black/60 p-2.5 text-xs"
                           >
                             <div>
-                              <div className="font-bold text-stone-900">
+                              <div className="font-bold text-white">
                                 {item.quantity}x {item.itemName}
                               </div>
                               {item.notes && (
-                                <div className="mt-0.5 font-semibold text-amber-700">
+                                <div className="mt-0.5 font-semibold text-amber-400">
                                   Note: {item.notes}
                                 </div>
                               )}
@@ -138,7 +161,7 @@ export function KitchenKdsView({ tickets, lowStockItems, onRefresh, onNotify }) 
                             {item.itemStatus === 'QUEUED' && (
                               <button
                                 onClick={() => advanceItem(ticket.orderId, item.orderItemId, 'COOKING')}
-                                className="rounded-lg bg-sky-600 px-2 py-1 text-[10px] font-bold text-white hover:bg-sky-700"
+                                className="rounded-lg bg-sky-600 px-2.5 py-1 text-[10px] font-bold text-white hover:bg-sky-500"
                               >
                                 Cook
                               </button>
@@ -146,13 +169,13 @@ export function KitchenKdsView({ tickets, lowStockItems, onRefresh, onNotify }) 
                             {item.itemStatus === 'COOKING' && (
                               <button
                                 onClick={() => advanceItem(ticket.orderId, item.orderItemId, 'READY')}
-                                className="rounded-lg bg-emerald-600 px-2 py-1 text-[10px] font-bold text-white hover:bg-emerald-700"
+                                className="rounded-lg bg-emerald-600 px-2.5 py-1 text-[10px] font-bold text-white hover:bg-emerald-500"
                               >
                                 Ready
                               </button>
                             )}
                             {item.itemStatus === 'READY' && (
-                              <span className="rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                              <span className="rounded-lg border border-emerald-500/30 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
                                 READY
                               </span>
                             )}
@@ -162,12 +185,12 @@ export function KitchenKdsView({ tickets, lowStockItems, onRefresh, onNotify }) 
 
                     <button
                       onClick={() => bumpTicket(ticket.orderId)}
-                      className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold text-white transition ${
+                      className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold text-white shadow transition ${
                         col.status === 'READY'
-                          ? 'bg-emerald-600 hover:bg-emerald-700'
+                          ? 'bg-emerald-600 hover:bg-emerald-500'
                           : col.status === 'PREPARING'
-                          ? 'bg-sky-600 hover:bg-sky-700'
-                          : 'bg-amber-600 hover:bg-amber-700'
+                          ? 'bg-sky-600 hover:bg-sky-500'
+                          : 'bg-gradient-to-r from-amber-500 to-orange-600 hover:brightness-110'
                       }`}
                     >
                       {col.status === 'PREPARING' ? (

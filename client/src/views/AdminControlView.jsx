@@ -200,7 +200,7 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap gap-2 rounded-2xl border border-stone-200 bg-white p-3 shadow-sm">
+      <div className="glass-panel flex flex-wrap gap-2 rounded-2xl p-3">
         {tabs.map((t) => {
           const Icon = t.icon;
           return (
@@ -209,8 +209,8 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
               onClick={() => setTab(t.id)}
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
                 tab === t.id
-                  ? 'bg-stone-900 text-white'
-                  : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                  ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow'
+                  : 'border border-white/10 bg-zinc-900 text-zinc-400 hover:text-white'
               }`}
             >
               <Icon className="h-4 w-4" /> {t.label}
@@ -221,22 +221,22 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
 
       {tab === 'reports' && salesReport && (
         <div className="space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+          <div className="glass-panel flex flex-wrap items-end justify-between gap-3 rounded-2xl p-4">
             <div className="flex flex-wrap gap-3">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-stone-500">From Date</label>
+                <label className="mb-1 block text-xs font-semibold text-zinc-400">From Date</label>
                 <input
                   type="date"
-                  className="rounded-xl border border-stone-300 px-3 py-1.5 text-xs"
+                  className="input-dark rounded-xl px-3 py-1.5 text-xs"
                   value={fromDate}
                   onChange={(e) => setFromDate(e.target.value)}
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-stone-500">To Date</label>
+                <label className="mb-1 block text-xs font-semibold text-zinc-400">To Date</label>
                 <input
                   type="date"
-                  className="rounded-xl border border-stone-300 px-3 py-1.5 text-xs"
+                  className="input-dark rounded-xl px-3 py-1.5 text-xs"
                   value={toDate}
                   onChange={(e) => setToDate(e.target.value)}
                 />
@@ -245,13 +245,13 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
             <div className="flex gap-2">
               <button
                 onClick={exportSalesCsv}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500"
               >
                 <Download className="h-3.5 w-3.5" /> Export CSV
               </button>
               <button
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 px-3.5 py-2 text-xs font-bold hover:bg-stone-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-zinc-900 px-3.5 py-2 text-xs font-bold text-zinc-200 hover:bg-zinc-800"
               >
                 <Printer className="h-3.5 w-3.5" /> Print Report
               </button>
@@ -259,60 +259,60 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-              <div className="text-xs font-bold uppercase text-stone-500">Net Settled Revenue</div>
-              <div className="mt-1 font-mono text-2xl font-extrabold text-stone-900">
+            <div className="glass-panel rounded-2xl p-5">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Net Settled Revenue</div>
+              <div className="mt-1.5 font-mono text-2xl font-extrabold text-amber-400">
                 {formatINR(salesReport.summary.netRevenue)}
               </div>
-              <div className="mt-1 text-xs text-stone-500">
+              <div className="mt-1 text-xs text-zinc-400">
                 {salesReport.summary.totalOrdersServed} paid orders
               </div>
             </div>
-            <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-              <div className="text-xs font-bold uppercase text-stone-500">Gross Sales</div>
-              <div className="mt-1 font-mono text-2xl font-extrabold text-stone-900">
+            <div className="glass-panel rounded-2xl p-5">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Gross Sales</div>
+              <div className="mt-1.5 font-mono text-2xl font-extrabold text-white">
                 {formatINR(salesReport.summary.grossSales)}
               </div>
-              <div className="mt-1 text-xs text-emerald-700">
+              <div className="mt-1 text-xs text-emerald-400">
                 Discounts: {formatINR(salesReport.summary.totalDiscounts)}
               </div>
             </div>
-            <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-              <div className="text-xs font-bold uppercase text-stone-500">GST Collected (5%)</div>
-              <div className="mt-1 font-mono text-2xl font-extrabold text-stone-900">
+            <div className="glass-panel rounded-2xl p-5">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">GST Collected (5%)</div>
+              <div className="mt-1.5 font-mono text-2xl font-extrabold text-white">
                 {formatINR(salesReport.summary.totalGst)}
               </div>
-              <div className="mt-1 text-xs text-stone-500">
+              <div className="mt-1 text-xs text-zinc-400">
                 CGST {formatINR(salesReport.summary.cgstCollected)} · SGST{' '}
                 {formatINR(salesReport.summary.sgstCollected)}
               </div>
             </div>
-            <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-              <div className="text-xs font-bold uppercase text-stone-500">Low-Stock Alerts</div>
-              <div className="mt-1 font-mono text-2xl font-extrabold text-rose-600">
+            <div className="glass-panel rounded-2xl p-5">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Low-Stock Alerts</div>
+              <div className="mt-1.5 font-mono text-2xl font-extrabold text-rose-400">
                 {inventory.filter((i) => i.isLowStock).length}
               </div>
-              <div className="mt-1 text-xs text-stone-500">
+              <div className="mt-1 text-xs text-zinc-400">
                 Out of {inventory.length} tracked ingredients
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-              <h3 className="mb-4 text-base font-bold">Payment Mode Breakdown</h3>
+            <div className="glass-panel rounded-2xl p-6">
+              <h3 className="mb-4 text-base font-bold text-white">Payment Mode Breakdown</h3>
               <div className="space-y-4">
                 {salesReport.paymentBreakdown.map((pb) => (
                   <div key={pb.mode}>
-                    <div className="flex justify-between text-xs font-bold">
+                    <div className="flex justify-between text-xs font-bold text-zinc-300">
                       <span>{pb.mode}</span>
-                      <span className="font-mono">
+                      <span className="font-mono text-white">
                         {formatINR(pb.amount)} ({pb.percentage}%)
                       </span>
                     </div>
-                    <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-stone-100">
+                    <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-zinc-900">
                       <div
-                        className="h-full rounded-full bg-amber-600"
+                        className="h-full rounded-full bg-gradient-to-r from-amber-500 to-orange-500"
                         style={{ width: `${pb.percentage}%` }}
                       />
                     </div>
@@ -321,20 +321,20 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
               </div>
             </div>
 
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-              <h3 className="mb-4 text-base font-bold">Top-Selling Menu Items</h3>
-              <div className="space-y-2.5">
+            <div className="glass-panel rounded-2xl p-6">
+              <h3 className="mb-4 text-base font-bold text-white">Top-Selling Menu Items</h3>
+              <div className="space-y-3">
                 {popularItems.slice(0, 6).map((item, idx) => (
                   <div
                     key={item.itemId}
-                    className="flex items-center justify-between border-b border-stone-100 pb-2 text-xs"
+                    className="flex items-center justify-between border-b border-white/10 pb-2.5 text-xs"
                   >
                     <span>
-                      <strong className="text-stone-400">#{idx + 1}</strong>{' '}
-                      <span className="font-bold text-stone-900">{item.itemName}</span>{' '}
-                      <span className="text-stone-500">({item.category})</span>
+                      <strong className="text-amber-400">#{idx + 1}</strong>{' '}
+                      <span className="font-bold text-white">{item.itemName}</span>{' '}
+                      <span className="text-zinc-400">({item.category})</span>
                     </span>
-                    <span className="font-mono font-bold">
+                    <span className="font-mono font-bold text-zinc-200">
                       {item.quantitySold} sold · {formatINR(item.revenue)}
                     </span>
                   </div>
@@ -343,26 +343,26 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
             </div>
           </div>
 
-          <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-            <h3 className="mb-4 text-base font-bold">Customer Visits &amp; Spend History</h3>
+          <div className="glass-panel rounded-2xl p-6">
+            <h3 className="mb-4 text-base font-bold text-white">Customer Visits &amp; Spend History</h3>
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-stone-200 text-xs uppercase text-stone-500">
-                  <th className="py-2 pr-4">Customer</th>
-                  <th className="py-2 pr-4">Phone</th>
-                  <th className="py-2 pr-4">Visits</th>
-                  <th className="py-2 pr-4">Settled Orders</th>
-                  <th className="py-2">Total Spend</th>
+                <tr className="border-b border-white/10 text-[11px] uppercase tracking-wider text-zinc-400">
+                  <th className="py-2.5 pr-4">Customer</th>
+                  <th className="py-2.5 pr-4">Phone</th>
+                  <th className="py-2.5 pr-4">Visits</th>
+                  <th className="py-2.5 pr-4">Settled Orders</th>
+                  <th className="py-2.5">Total Spend</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100">
+              <tbody className="divide-y divide-white/5">
                 {customersReport.map((c) => (
-                  <tr key={c.customerId}>
-                    <td className="py-2.5 pr-4 font-semibold">{c.name}</td>
-                    <td className="py-2.5 pr-4 font-mono text-xs">{c.phone}</td>
-                    <td className="py-2.5 pr-4">{c.visitsCount}</td>
-                    <td className="py-2.5 pr-4">{c.paidOrderCount}</td>
-                    <td className="py-2.5 font-mono font-bold">{formatINR(c.totalSpend)}</td>
+                  <tr key={c.customerId} className="hover:bg-white/[0.02]">
+                    <td className="py-3 pr-4 font-semibold text-white">{c.name}</td>
+                    <td className="py-3 pr-4 font-mono text-xs text-zinc-400">{c.phone}</td>
+                    <td className="py-3 pr-4 text-zinc-300">{c.visitsCount}</td>
+                    <td className="py-3 pr-4 text-zinc-300">{c.paidOrderCount}</td>
+                    <td className="py-3 font-mono font-bold text-amber-400">{formatINR(c.totalSpend)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -375,24 +375,24 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
         <div className="space-y-6">
           <form
             onSubmit={handleAddMenu}
-            className="grid grid-cols-1 gap-3 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-4"
+            className="glass-panel grid grid-cols-1 gap-3 rounded-2xl p-5 sm:grid-cols-2 lg:grid-cols-4"
           >
             <input
-              className="rounded-xl border border-stone-300 px-3 py-2 text-xs"
+              className="input-dark rounded-xl px-3 py-2 text-xs"
               placeholder="Item Code (e.g. M209)"
               value={menuForm.itemCode}
               onChange={(e) => setMenuForm({ ...menuForm, itemCode: e.target.value })}
               required
             />
             <input
-              className="rounded-xl border border-stone-300 px-3 py-2 text-xs"
+              className="input-dark rounded-xl px-3 py-2 text-xs"
               placeholder="Dish Name"
               value={menuForm.itemName}
               onChange={(e) => setMenuForm({ ...menuForm, itemName: e.target.value })}
               required
             />
             <select
-              className="rounded-xl border border-stone-300 px-3 py-2 text-xs"
+              className="input-dark rounded-xl px-3 py-2 text-xs"
               value={menuForm.category}
               onChange={(e) => setMenuForm({ ...menuForm, category: e.target.value })}
             >
@@ -406,20 +406,20 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
               type="number"
               min="0"
               step="1"
-              className="rounded-xl border border-stone-300 px-3 py-2 text-xs"
+              className="input-dark rounded-xl px-3 py-2 text-xs"
               placeholder="Price (₹)"
               value={menuForm.price}
               onChange={(e) => setMenuForm({ ...menuForm, price: e.target.value })}
               required
             />
             <input
-              className="rounded-xl border border-stone-300 px-3 py-2 text-xs sm:col-span-2"
+              className="input-dark rounded-xl px-3 py-2 text-xs sm:col-span-2"
               placeholder="Description"
               value={menuForm.description}
               onChange={(e) => setMenuForm({ ...menuForm, description: e.target.value })}
             />
             <select
-              className="rounded-xl border border-stone-300 px-3 py-2 text-xs"
+              className="input-dark rounded-xl px-3 py-2 text-xs"
               value={menuForm.inventoryId}
               onChange={(e) => setMenuForm({ ...menuForm, inventoryId: e.target.value })}
             >
@@ -432,16 +432,16 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
             </select>
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-700"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-4 py-2 text-xs font-bold text-white hover:brightness-110"
             >
               <Plus className="h-4 w-4" /> Add Menu Item
             </button>
           </form>
 
-          <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+          <div className="glass-panel overflow-x-auto rounded-2xl p-5">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-stone-200 text-xs uppercase text-stone-500">
+                <tr className="border-b border-white/10 text-[11px] uppercase tracking-wider text-zinc-400">
                   <th className="py-2.5 pr-4">Code</th>
                   <th className="py-2.5 pr-4">Dish</th>
                   <th className="py-2.5 pr-4">Category</th>
@@ -451,32 +451,32 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
                   <th className="py-2.5">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100">
+              <tbody className="divide-y divide-white/5">
                 {menu.map((item) => (
-                  <tr key={item.itemId}>
-                    <td className="py-2.5 pr-4 font-mono text-xs font-bold">{item.itemCode}</td>
-                    <td className="py-2.5 pr-4 font-semibold">{item.itemName}</td>
-                    <td className="py-2.5 pr-4 text-xs">{item.category}</td>
-                    <td className="py-2.5 pr-4 font-mono font-bold">{formatINR(item.price)}</td>
-                    <td className="py-2.5 pr-4 text-xs text-stone-500">
+                  <tr key={item.itemId} className="hover:bg-white/[0.02]">
+                    <td className="py-3 pr-4 font-mono text-xs font-bold text-amber-400">{item.itemCode}</td>
+                    <td className="py-3 pr-4 font-semibold text-white">{item.itemName}</td>
+                    <td className="py-3 pr-4 text-xs text-zinc-400">{item.category}</td>
+                    <td className="py-3 pr-4 font-mono font-bold text-white">{formatINR(item.price)}</td>
+                    <td className="py-3 pr-4 text-xs text-zinc-400">
                       {item.inventoryName ? `${item.inventoryName} (-${item.stockUsagePerOrder})` : '—'}
                     </td>
-                    <td className="py-2.5 pr-4">
+                    <td className="py-3 pr-4">
                       <button
                         onClick={() => toggleMenuAvail(item)}
-                        className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
+                        className={`rounded-lg border px-2.5 py-1 text-xs font-bold ${
                           item.available
-                            ? 'bg-emerald-100 text-emerald-700'
-                            : 'bg-rose-100 text-rose-700'
+                            ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-300'
+                            : 'border-rose-500/30 bg-rose-500/15 text-rose-300'
                         }`}
                       >
                         {item.available ? 'Available' : 'Unavailable'}
                       </button>
                     </td>
-                    <td className="py-2.5">
+                    <td className="py-3">
                       <button
                         onClick={() => deleteMenu(item.itemId)}
-                        className="rounded-lg bg-rose-50 p-1.5 text-rose-600 hover:bg-rose-100"
+                        className="rounded-lg bg-rose-500/15 p-1.5 text-rose-400 hover:bg-rose-500/25"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -493,10 +493,10 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
         <div className="space-y-6">
           <form
             onSubmit={handleAddInventory}
-            className="grid grid-cols-1 gap-3 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:grid-cols-5"
+            className="glass-panel grid grid-cols-1 gap-3 rounded-2xl p-5 sm:grid-cols-5"
           >
             <input
-              className="rounded-xl border border-stone-300 px-3 py-2 text-xs sm:col-span-2"
+              className="input-dark rounded-xl px-3 py-2 text-xs sm:col-span-2"
               placeholder="Ingredient Name"
               value={invForm.itemName}
               onChange={(e) => setInvForm({ ...invForm, itemName: e.target.value })}
@@ -505,7 +505,7 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
             <input
               type="number"
               step="0.5"
-              className="rounded-xl border border-stone-300 px-3 py-2 text-xs"
+              className="input-dark rounded-xl px-3 py-2 text-xs"
               placeholder="Qty"
               value={invForm.stockQuantity}
               onChange={(e) => setInvForm({ ...invForm, stockQuantity: e.target.value })}
@@ -514,7 +514,7 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
             <input
               type="number"
               step="0.5"
-              className="rounded-xl border border-stone-300 px-3 py-2 text-xs"
+              className="input-dark rounded-xl px-3 py-2 text-xs"
               placeholder="Reorder level"
               value={invForm.reorderLevel}
               onChange={(e) => setInvForm({ ...invForm, reorderLevel: e.target.value })}
@@ -522,16 +522,16 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
             />
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-700"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-4 py-2 text-xs font-bold text-white hover:brightness-110"
             >
               <Plus className="h-4 w-4" /> Add Stock
             </button>
           </form>
 
-          <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+          <div className="glass-panel overflow-x-auto rounded-2xl p-5">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-stone-200 text-xs uppercase text-stone-500">
+                <tr className="border-b border-white/10 text-[11px] uppercase tracking-wider text-zinc-400">
                   <th className="py-2.5 pr-4">Ingredient</th>
                   <th className="py-2.5 pr-4">In Stock</th>
                   <th className="py-2.5 pr-4">Reorder Level</th>
@@ -539,38 +539,38 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
                   <th className="py-2.5">Restock</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100">
+              <tbody className="divide-y divide-white/5">
                 {inventory.map((inv) => (
-                  <tr key={inv.inventoryId}>
-                    <td className="py-2.5 pr-4 font-semibold">{inv.itemName}</td>
-                    <td className="py-2.5 pr-4 font-mono font-bold">
+                  <tr key={inv.inventoryId} className="hover:bg-white/[0.02]">
+                    <td className="py-3 pr-4 font-semibold text-white">{inv.itemName}</td>
+                    <td className="py-3 pr-4 font-mono font-bold text-white">
                       {inv.stockQuantity} {inv.unit}
                     </td>
-                    <td className="py-2.5 pr-4 font-mono text-xs text-stone-500">
+                    <td className="py-3 pr-4 font-mono text-xs text-zinc-400">
                       {inv.reorderLevel} {inv.unit}
                     </td>
-                    <td className="py-2.5 pr-4">
+                    <td className="py-3 pr-4">
                       <span
-                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
                           inv.isLowStock
-                            ? 'bg-rose-100 text-rose-700'
-                            : 'bg-emerald-100 text-emerald-700'
+                            ? 'border-rose-500/30 bg-rose-500/15 text-rose-300'
+                            : 'border-emerald-500/30 bg-emerald-500/15 text-emerald-300'
                         }`}
                       >
                         {inv.isLowStock ? 'LOW STOCK ALERT' : 'HEALTHY'}
                       </span>
                     </td>
-                    <td className="py-2.5">
+                    <td className="py-3">
                       <div className="flex gap-2">
                         <button
                           onClick={() => adjustStock(inv.inventoryId, -1)}
-                          className="rounded-lg border border-stone-300 px-2 py-1 text-xs font-bold hover:bg-stone-100"
+                          className="rounded-lg border border-white/15 bg-zinc-900 px-2.5 py-1 text-xs font-bold text-zinc-200 hover:bg-zinc-800"
                         >
                           <Minus className="inline h-3 w-3" /> 1
                         </button>
                         <button
                           onClick={() => adjustStock(inv.inventoryId, 10)}
-                          className="rounded-lg bg-stone-900 px-2.5 py-1 text-xs font-bold text-white hover:bg-stone-800"
+                          className="rounded-lg bg-amber-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-amber-500"
                         >
                           +10 {inv.unit}
                         </button>
@@ -589,17 +589,17 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
           {isAdmin && (
             <form
               onSubmit={handleCreateUser}
-              className="grid grid-cols-1 gap-3 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:grid-cols-5"
+              className="glass-panel grid grid-cols-1 gap-3 rounded-2xl p-5 sm:grid-cols-5"
             >
               <input
-                className="rounded-xl border border-stone-300 px-3 py-2 text-xs"
+                className="input-dark rounded-xl px-3 py-2 text-xs"
                 placeholder="Full Name"
                 value={userForm.name}
                 onChange={(e) => setUserForm({ ...userForm, name: e.target.value })}
                 required
               />
               <input
-                className="rounded-xl border border-stone-300 px-3 py-2 text-xs"
+                className="input-dark rounded-xl px-3 py-2 text-xs"
                 placeholder="Username"
                 value={userForm.username}
                 onChange={(e) => setUserForm({ ...userForm, username: e.target.value })}
@@ -607,14 +607,14 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
               />
               <input
                 type="password"
-                className="rounded-xl border border-stone-300 px-3 py-2 text-xs"
+                className="input-dark rounded-xl px-3 py-2 text-xs"
                 placeholder="Password"
                 value={userForm.password}
                 onChange={(e) => setUserForm({ ...userForm, password: e.target.value })}
                 required
               />
               <select
-                className="rounded-xl border border-stone-300 px-3 py-2 text-xs"
+                className="input-dark rounded-xl px-3 py-2 text-xs"
                 value={userForm.role}
                 onChange={(e) => setUserForm({ ...userForm, role: e.target.value })}
               >
@@ -626,17 +626,17 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
               </select>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-stone-900 px-4 py-2 text-xs font-bold text-white hover:bg-stone-800"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-4 py-2 text-xs font-bold text-white hover:brightness-110"
               >
                 <UserPlus className="h-4 w-4" /> Create Staff
               </button>
             </form>
           )}
 
-          <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+          <div className="glass-panel overflow-x-auto rounded-2xl p-5">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-stone-200 text-xs uppercase text-stone-500">
+                <tr className="border-b border-white/10 text-[11px] uppercase tracking-wider text-zinc-400">
                   <th className="py-2.5 pr-4">Name</th>
                   <th className="py-2.5 pr-4">Username</th>
                   <th className="py-2.5 pr-4">Role</th>
@@ -644,30 +644,32 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
                   {isAdmin && <th className="py-2.5">Toggle</th>}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100">
+              <tbody className="divide-y divide-white/5">
                 {staffUsers.map((u) => (
-                  <tr key={u.userId}>
-                    <td className="py-2.5 pr-4 font-semibold">{u.name}</td>
-                    <td className="py-2.5 pr-4 font-mono text-xs">@{u.username}</td>
-                    <td className="py-2.5 pr-4">
-                      <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-bold">
+                  <tr key={u.userId} className="hover:bg-white/[0.02]">
+                    <td className="py-3 pr-4 font-semibold text-white">{u.name}</td>
+                    <td className="py-3 pr-4 font-mono text-xs text-zinc-400">@{u.username}</td>
+                    <td className="py-3 pr-4">
+                      <span className="rounded-full border border-white/10 bg-zinc-900 px-2.5 py-0.5 text-xs font-bold text-zinc-200">
                         {u.role}
                       </span>
                     </td>
-                    <td className="py-2.5 pr-4">
+                    <td className="py-3 pr-4">
                       <span
-                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                          u.active ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
+                          u.active
+                            ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-300'
+                            : 'border-rose-500/30 bg-rose-500/15 text-rose-300'
                         }`}
                       >
                         {u.active ? 'ACTIVE' : 'DISABLED'}
                       </span>
                     </td>
                     {isAdmin && (
-                      <td className="py-2.5">
+                      <td className="py-3">
                         <button
                           onClick={() => toggleUserActive(u)}
-                          className="rounded-lg border border-stone-300 px-2.5 py-1 text-xs font-semibold hover:bg-stone-100"
+                          className="rounded-xl border border-white/15 bg-zinc-900 px-3 py-1 text-xs font-semibold text-zinc-200 hover:bg-zinc-800"
                         >
                           {u.active ? 'Deactivate' : 'Activate'}
                         </button>
@@ -682,30 +684,30 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
       )}
 
       {tab === 'audit' && (
-        <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-          <h3 className="mb-4 text-base font-bold">Security &amp; Operations Audit Trail</h3>
+        <div className="glass-panel overflow-x-auto rounded-2xl p-6">
+          <h3 className="mb-4 text-base font-bold text-white">Security &amp; Operations Audit Trail</h3>
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-stone-200 uppercase text-stone-500">
-                <th className="py-2 pr-4">Timestamp</th>
-                <th className="py-2 pr-4">Actor</th>
-                <th className="py-2 pr-4">Action</th>
-                <th className="py-2 pr-4">Entity</th>
-                <th className="py-2">Details</th>
+              <tr className="border-b border-white/10 uppercase tracking-wider text-zinc-400">
+                <th className="py-2.5 pr-4">Timestamp</th>
+                <th className="py-2.5 pr-4">Actor</th>
+                <th className="py-2.5 pr-4">Action</th>
+                <th className="py-2.5 pr-4">Entity</th>
+                <th className="py-2.5">Details</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-white/5">
               {auditLogs.map((log) => (
-                <tr key={log.logId}>
-                  <td className="py-2 pr-4 font-mono text-stone-500">
+                <tr key={log.logId} className="hover:bg-white/[0.02]">
+                  <td className="py-2.5 pr-4 font-mono text-zinc-400">
                     {new Date(log.timestamp).toLocaleString('en-IN')}
                   </td>
-                  <td className="py-2 pr-4 font-semibold">
+                  <td className="py-2.5 pr-4 font-semibold text-zinc-200">
                     {log.username ? `${log.username} (${log.userRole})` : 'System'}
                   </td>
-                  <td className="py-2 pr-4 font-mono font-bold text-amber-700">{log.action}</td>
-                  <td className="py-2 pr-4">{log.entity}</td>
-                  <td className="py-2 text-stone-700">{log.details}</td>
+                  <td className="py-2.5 pr-4 font-mono font-bold text-amber-400">{log.action}</td>
+                  <td className="py-2.5 pr-4 text-zinc-400">{log.entity}</td>
+                  <td className="py-2.5 text-zinc-300">{log.details}</td>
                 </tr>
               ))}
             </tbody>

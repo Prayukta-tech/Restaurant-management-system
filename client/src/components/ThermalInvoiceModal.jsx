@@ -8,50 +8,50 @@ export function ThermalInvoiceModal({ bill, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl"
+        className="glass-panel w-full max-w-md rounded-3xl p-5 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="no-print mb-4 flex items-center justify-between border-b border-stone-200 pb-3">
-          <h3 className="text-base font-bold text-stone-900">
+        <div className="no-print mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+          <h3 className="text-base font-bold text-white">
             80mm Thermal Tax Invoice
           </h3>
           <div className="flex items-center gap-2">
             <button
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-stone-800"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-3 py-1.5 text-xs font-bold text-white hover:brightness-110"
             >
               <Printer className="h-3.5 w-3.5" /> Print 80mm Receipt
             </button>
             <button
               onClick={onClose}
-              className="rounded-lg border border-stone-200 p-1.5 text-stone-600 hover:bg-stone-100"
+              className="rounded-xl border border-white/10 p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        <div className="thermal-receipt mx-auto rounded-lg border border-dashed border-stone-400 bg-stone-50 p-4 font-mono text-xs text-stone-900">
+        <div className="thermal-receipt mx-auto rounded-xl border border-dashed border-zinc-400 bg-stone-50 p-4 font-mono text-xs text-zinc-900">
           <div className="text-center">
             <div className="text-sm font-bold uppercase tracking-wide">
               {restaurant?.name || 'The Grand Gourmet Restaurant'}
             </div>
-            <div className="text-[11px] text-stone-600">
+            <div className="text-[11px] text-zinc-600">
               {restaurant?.address || '42 Connaught Place, New Delhi'}
             </div>
             <div className="text-[11px] font-semibold">
               GSTIN: {restaurant?.gstin || '07AABCG8421K1Z5'}
             </div>
-            <div className="text-[11px] text-stone-600">
+            <div className="text-[11px] text-zinc-600">
               Tel: {restaurant?.phone || '+91-11-4000-8899'}
             </div>
           </div>
 
-          <div className="my-2.5 border-t border-dashed border-stone-400" />
+          <div className="my-2.5 border-t border-dashed border-zinc-400" />
 
           <div className="space-y-0.5 text-[11px]">
             <div className="flex justify-between">
@@ -82,7 +82,7 @@ export function ThermalInvoiceModal({ bill, onClose }) {
             )}
           </div>
 
-          <div className="my-2.5 border-t border-dashed border-stone-400" />
+          <div className="my-2.5 border-t border-dashed border-zinc-400" />
 
           <div className="mb-1 flex justify-between text-[11px] font-bold">
             <span>ITEM</span>
@@ -95,7 +95,7 @@ export function ThermalInvoiceModal({ bill, onClose }) {
                 <div key={item.orderItemId} className="flex justify-between gap-2 text-[11px]">
                   <span className="flex-1">
                     {item.quantity} x {item.itemName}
-                    <span className="block text-[10px] text-stone-500">
+                    <span className="block text-[10px] text-zinc-500">
                       @ {formatINR(item.unitPrice)}
                     </span>
                   </span>
@@ -106,7 +106,7 @@ export function ThermalInvoiceModal({ bill, onClose }) {
               ))}
           </div>
 
-          <div className="my-2.5 border-t border-dashed border-stone-400" />
+          <div className="my-2.5 border-t border-dashed border-zinc-400" />
 
           <div className="space-y-1 text-[11px]">
             <div className="flex justify-between">
@@ -127,13 +127,13 @@ export function ThermalInvoiceModal({ bill, onClose }) {
               <span>SGST (2.5%)</span>
               <span>{formatINR(order.sgstAmount)}</span>
             </div>
-            <div className="mt-1.5 flex justify-between border-t border-stone-400 pt-1.5 text-sm font-bold">
+            <div className="mt-1.5 flex justify-between border-t border-zinc-400 pt-1.5 text-sm font-bold">
               <span>GRAND TOTAL</span>
               <span>{formatINR(order.totalAmount)}</span>
             </div>
           </div>
 
-          <div className="my-2.5 border-t border-dashed border-stone-400" />
+          <div className="my-2.5 border-t border-dashed border-zinc-400" />
 
           <div className="space-y-0.5 text-[11px]">
             <div className="flex justify-between">
@@ -152,7 +152,7 @@ export function ThermalInvoiceModal({ bill, onClose }) {
             )}
           </div>
 
-          <div className="mt-3 text-center text-[10px] text-stone-500">
+          <div className="mt-3 text-center text-[10px] text-zinc-500">
             Thank you for dining at The Grand Gourmet!
             <br />
             *** Computer Generated Tax Invoice ***

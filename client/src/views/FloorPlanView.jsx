@@ -1,19 +1,19 @@
 import { useState } from 'react';
-import { CalendarPlus, CheckCircle2, Plus, Users, X } from 'lucide-react';
+import { CalendarClock, CalendarPlus, CheckCircle2, Plus, Sparkles, Users, X } from 'lucide-react';
 import { api, formatINR } from '../api';
 
 const STATUS_STYLE = {
-  AVAILABLE: 'border-emerald-500/80 bg-emerald-950/45 text-emerald-50',
-  OCCUPIED: 'border-rose-500/80 bg-rose-950/45 text-rose-50',
-  RESERVED: 'border-amber-500/80 bg-amber-950/45 text-amber-50',
-  CLEANING: 'border-sky-500/80 bg-sky-950/45 text-sky-50',
+  AVAILABLE: 'border-emerald-500/40 bg-gradient-to-b from-emerald-950/50 to-zinc-950/90 hover:border-emerald-400/70',
+  OCCUPIED: 'border-rose-500/45 bg-gradient-to-b from-rose-950/50 to-zinc-950/90 hover:border-rose-400/70',
+  RESERVED: 'border-amber-500/45 bg-gradient-to-b from-amber-950/50 to-zinc-950/90 hover:border-amber-400/70',
+  CLEANING: 'border-sky-500/45 bg-gradient-to-b from-sky-950/50 to-zinc-950/90 hover:border-sky-400/70',
 };
 
 const BADGE_STYLE = {
-  AVAILABLE: 'bg-emerald-600 text-white',
-  OCCUPIED: 'bg-rose-600 text-white',
-  RESERVED: 'bg-amber-600 text-white',
-  CLEANING: 'bg-sky-600 text-white',
+  AVAILABLE: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
+  OCCUPIED: 'border-rose-500/40 bg-rose-500/15 text-rose-300',
+  RESERVED: 'border-amber-500/40 bg-amber-500/15 text-amber-300',
+  CLEANING: 'border-sky-500/40 bg-sky-500/15 text-sky-300',
 };
 
 export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, onRefresh, onNotify }) {
@@ -34,6 +34,11 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
 
   const sections = ['ALL', ...new Set(tables.map((t) => t.section))];
   const visibleTables = sectionFilter === 'ALL' ? tables : tables.filter((t) => t.section === sectionFilter);
+
+  const occupiedCount = tables.filter((t) => t.status === 'OCCUPIED').length;
+  const availableCount = tables.filter((t) => t.status === 'AVAILABLE').length;
+  const totalSeats = tables.reduce((sum, t) => sum + t.capacity, 0);
+  const occupancyPct = tables.length ? Math.round((occupiedCount / tables.length) * 100) : 0;
 
   async function handleStatusChange(tableId, status, requireAvailable = false) {
     try {
@@ -97,16 +102,43 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="glass-panel rounded-2xl p-4">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Tables Available</div>
+          <div className="mt-1 font-mono text-2xl font-extrabold text-emerald-400">
+            {availableCount} <span className="text-sm font-normal text-zinc-500">/ {tables.length}</span>
+          </div>
+          <div className="mt-1 text-xs text-zinc-400">Ready for immediate walk-ins</div>
+        </div>
+        <div className="glass-panel rounded-2xl p-4">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Live Occupancy</div>
+          <div className="mt-1 font-mono text-2xl font-extrabold text-white">{occupancyPct}%</div>
+          <div className="mt-1 text-xs text-zinc-400">{occupiedCount} tables actively dining</div>
+        </div>
+        <div className="glass-panel rounded-2xl p-4">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Dining Capacity</div>
+          <div className="mt-1 font-mono text-2xl font-extrabold text-amber-400">{totalSeats}</div>
+          <div className="mt-1 text-xs text-zinc-400">Across {sections.length - 1} dining zones</div>
+        </div>
+        <div className="glass-panel rounded-2xl p-4">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Reservations</div>
+          <div className="mt-1 font-mono text-2xl font-extrabold text-sky-400">
+            {reservations.filter((r) => r.status === 'CONFIRMED').length}
+          </div>
+          <div className="mt-1 text-xs text-zinc-400">Confirmed upcoming arrivals</div>
+        </div>
+      </div>
+
+      <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
         <div className="flex flex-wrap items-center gap-2">
           {sections.map((sec) => (
             <button
               key={sec}
               onClick={() => setSectionFilter(sec)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+              className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                 sectionFilter === sec
-                  ? 'bg-stone-900 text-white'
-                  : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                  ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow'
+                  : 'border border-white/10 bg-zinc-900 text-zinc-400 hover:text-white'
               }`}
             >
               {sec}
@@ -115,20 +147,18 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-1 text-emerald-800">
-            <span className="h-2 w-2 rounded-full bg-emerald-600" /> Available (
-            {tables.filter((t) => t.status === 'AVAILABLE').length})
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-emerald-300">
+            <span className="h-2 w-2 rounded-full bg-emerald-400" /> Available ({availableCount})
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-100 px-2.5 py-1 text-rose-800">
-            <span className="h-2 w-2 rounded-full bg-rose-600" /> Occupied (
-            {tables.filter((t) => t.status === 'OCCUPIED').length})
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-rose-300">
+            <span className="h-2 w-2 rounded-full bg-rose-400" /> Occupied ({occupiedCount})
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-1 text-amber-800">
-            <span className="h-2 w-2 rounded-full bg-amber-600" /> Reserved (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-amber-300">
+            <span className="h-2 w-2 rounded-full bg-amber-400" /> Reserved (
             {tables.filter((t) => t.status === 'RESERVED').length})
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-100 px-2.5 py-1 text-sky-800">
-            <span className="h-2 w-2 rounded-full bg-sky-600" /> Cleaning (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-sky-300">
+            <span className="h-2 w-2 rounded-full bg-sky-400" /> Cleaning (
             {tables.filter((t) => t.status === 'CLEANING').length})
           </span>
 
@@ -138,7 +168,7 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
               setResForm((prev) => ({ ...prev, tableId: firstFree ? String(firstFree.tableId) : '' }));
               setShowResModal(true);
             }}
-            className="ml-2 inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-bold text-white shadow hover:bg-amber-700"
+            className="ml-2 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-4 py-2 text-xs font-bold text-white shadow-lg shadow-amber-500/20 transition hover:brightness-110"
           >
             <CalendarPlus className="h-4 w-4" /> New Reservation
           </button>
@@ -149,32 +179,36 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
         {visibleTables.map((table) => (
           <div
             key={table.tableId}
-            className={`flex flex-col justify-between rounded-2xl border-2 p-4 shadow-sm transition ${
-              STATUS_STYLE[table.status] || 'border-stone-200 bg-white'
+            className={`flex flex-col justify-between rounded-2xl border p-4 shadow-lg transition-all ${
+              STATUS_STYLE[table.status] || 'border-white/10 bg-zinc-900'
             }`}
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="font-mono text-lg font-extrabold">{table.tableNumber}</span>
-                <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${BADGE_STYLE[table.status]}`}>
+                <span className="font-mono text-xl font-extrabold text-white">{table.tableNumber}</span>
+                <span
+                  className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-wide ${
+                    BADGE_STYLE[table.status]
+                  }`}
+                >
                   {table.status}
                 </span>
               </div>
-              <div className="mt-1 flex items-center justify-between text-xs opacity-80">
+              <div className="mt-1.5 flex items-center justify-between text-xs text-zinc-400">
                 <span>{table.section}</span>
-                <span className="inline-flex items-center gap-1 font-semibold">
+                <span className="inline-flex items-center gap-1 font-semibold text-zinc-300">
                   <Users className="h-3.5 w-3.5" /> {table.capacity} Seats
                 </span>
               </div>
 
               {table.activeOrder && (
-                <div className="mt-3 rounded-xl bg-white/80 p-2.5 text-xs shadow-inner">
-                  <div className="flex justify-between font-bold">
+                <div className="mt-3 rounded-xl border border-white/10 bg-black/60 p-3 text-xs">
+                  <div className="flex justify-between font-bold text-white">
                     <span className="font-mono">{table.activeOrder.orderNumber}</span>
-                    <span>{formatINR(table.activeOrder.totalAmount)}</span>
+                    <span className="font-mono text-amber-400">{formatINR(table.activeOrder.totalAmount)}</span>
                   </div>
-                  <div className="mt-0.5 text-[11px] font-medium text-stone-600">
-                    Stage: {table.activeOrder.status}
+                  <div className="mt-1 flex items-center gap-1 text-[11px] font-medium text-zinc-400">
+                    <Sparkles className="h-3 w-3 text-amber-400" /> Stage: {table.activeOrder.status}
                   </div>
                 </div>
               )}
@@ -183,7 +217,7 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
             <div className="mt-4 flex flex-col gap-2">
               {canUpdateStatus && (
                 <select
-                  className="w-full rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-800"
+                  className="input-dark w-full rounded-xl px-2.5 py-1.5 text-xs font-semibold"
                   value={table.status}
                   onChange={(e) => handleStatusChange(table.tableId, e.target.value, e.target.value === 'OCCUPIED')}
                 >
@@ -196,7 +230,7 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
 
               <button
                 onClick={() => onOpenPosForTable(table.tableId)}
-                className="w-full rounded-lg bg-stone-900 py-1.5 text-xs font-bold text-white hover:bg-stone-800"
+                className="w-full rounded-xl border border-white/15 bg-white/10 py-2 text-xs font-bold text-white transition hover:bg-white/20"
               >
                 {table.activeOrder ? 'View / Add Items' : 'Punch Order (POS)'}
               </button>
@@ -208,12 +242,12 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
       {canManageTables && (
         <form
           onSubmit={handleAddTable}
-          className="flex flex-wrap items-end gap-3 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm"
+          className="glass-panel flex flex-wrap items-end gap-3 rounded-2xl p-4"
         >
           <div>
-            <label className="mb-1 block text-xs font-semibold text-stone-600">Table #</label>
+            <label className="mb-1 block text-xs font-semibold text-zinc-400">Table #</label>
             <input
-              className="w-28 rounded-lg border border-stone-300 px-3 py-1.5 text-sm"
+              className="input-dark w-28 rounded-xl px-3 py-2 text-sm"
               placeholder="T-11"
               value={newTable.tableNumber}
               onChange={(e) => setNewTable({ ...newTable, tableNumber: e.target.value })}
@@ -221,20 +255,20 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-stone-600">Capacity</label>
+            <label className="mb-1 block text-xs font-semibold text-zinc-400">Capacity</label>
             <input
               type="number"
               min="1"
-              className="w-24 rounded-lg border border-stone-300 px-3 py-1.5 text-sm"
+              className="input-dark w-24 rounded-xl px-3 py-2 text-sm"
               value={newTable.capacity}
               onChange={(e) => setNewTable({ ...newTable, capacity: e.target.value })}
               required
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-stone-600">Section</label>
+            <label className="mb-1 block text-xs font-semibold text-zinc-400">Section</label>
             <select
-              className="rounded-lg border border-stone-300 px-3 py-1.5 text-sm"
+              className="input-dark rounded-xl px-3 py-2 text-sm"
               value={newTable.section}
               onChange={(e) => setNewTable({ ...newTable, section: e.target.value })}
             >
@@ -245,61 +279,64 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
           </div>
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-stone-900 px-4 py-2 text-xs font-bold text-white hover:bg-stone-800"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-zinc-800 px-4 py-2 text-xs font-bold text-white transition hover:bg-zinc-700"
           >
             <Plus className="h-4 w-4" /> Add Dining Table
           </button>
         </form>
       )}
 
-      <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-        <h3 className="mb-4 text-base font-bold text-stone-900">
-          Active &amp; Upcoming Reservations ({reservations.length})
-        </h3>
+      <div className="glass-panel rounded-2xl p-6">
+        <div className="mb-4 flex items-center justify-between">
+          <h3 className="flex items-center gap-2 text-base font-bold text-white">
+            <CalendarClock className="h-4 w-4 text-amber-400" />
+            Active &amp; Upcoming Reservations ({reservations.length})
+          </h3>
+        </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-stone-200 text-xs uppercase text-stone-500">
-                <th className="py-2.5 pr-4">Guest</th>
-                <th className="py-2.5 pr-4">Table</th>
-                <th className="py-2.5 pr-4">Party</th>
-                <th className="py-2.5 pr-4">Time</th>
-                <th className="py-2.5 pr-4">Status</th>
-                <th className="py-2.5">Actions</th>
+              <tr className="border-b border-white/10 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                <th className="py-3 pr-4">Guest</th>
+                <th className="py-3 pr-4">Table</th>
+                <th className="py-3 pr-4">Party</th>
+                <th className="py-3 pr-4">Time</th>
+                <th className="py-3 pr-4">Status</th>
+                <th className="py-3">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-white/5">
               {reservations.map((r) => (
-                <tr key={r.reservationId}>
-                  <td className="py-3 pr-4">
-                    <div className="font-semibold text-stone-900">{r.customerName}</div>
-                    <div className="text-xs text-stone-500">{r.customerPhone}</div>
+                <tr key={r.reservationId} className="transition hover:bg-white/[0.02]">
+                  <td className="py-3.5 pr-4">
+                    <div className="font-semibold text-white">{r.customerName}</div>
+                    <div className="font-mono text-xs text-zinc-400">{r.customerPhone}</div>
                   </td>
-                  <td className="py-3 pr-4 font-mono font-bold">
-                    {r.tableNumber} ({r.section})
+                  <td className="py-3.5 pr-4 font-mono font-bold text-amber-300">
+                    {r.tableNumber} <span className="font-sans text-xs font-normal text-zinc-400">({r.section})</span>
                   </td>
-                  <td className="py-3 pr-4">{r.partySize} guests</td>
-                  <td className="py-3 pr-4 text-xs text-stone-600">
+                  <td className="py-3.5 pr-4 text-zinc-300">{r.partySize} guests</td>
+                  <td className="py-3.5 pr-4 text-xs text-zinc-400">
                     {new Date(r.reservationTime).toLocaleString('en-IN')}
                   </td>
-                  <td className="py-3 pr-4">
-                    <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-bold text-stone-700">
+                  <td className="py-3.5 pr-4">
+                    <span className="rounded-full border border-white/10 bg-zinc-900 px-2.5 py-0.5 text-[11px] font-bold text-zinc-200">
                       {r.status}
                     </span>
                   </td>
-                  <td className="py-3">
+                  <td className="py-3.5">
                     <div className="flex gap-2">
                       {r.status === 'CONFIRMED' && (
                         <>
                           <button
                             onClick={() => handleReservationAction(r.reservationId, 'SEATED')}
-                            className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700"
+                            className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-500"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5" /> Seat Guest
                           </button>
                           <button
                             onClick={() => handleReservationAction(r.reservationId, 'CANCELLED')}
-                            className="rounded-lg bg-rose-100 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-200"
+                            className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-bold text-rose-300 transition hover:bg-rose-500/20"
                           >
                             Cancel
                           </button>
@@ -308,7 +345,7 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
                       {r.status === 'SEATED' && (
                         <button
                           onClick={() => handleReservationAction(r.reservationId, 'COMPLETED')}
-                          className="rounded-lg bg-stone-200 px-2.5 py-1 text-xs font-semibold text-stone-800 hover:bg-stone-300"
+                          className="rounded-xl border border-white/10 bg-zinc-800 px-3 py-1.5 text-xs font-bold text-zinc-200 hover:bg-zinc-700"
                         >
                           Complete
                         </button>
@@ -324,21 +361,21 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
 
       {showResModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
           onClick={() => setShowResModal(false)}
         >
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+          <div className="glass-panel w-full max-w-md rounded-3xl p-6" onClick={(e) => e.stopPropagation()}>
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-base font-bold">Book Dining Table</h3>
-              <button onClick={() => setShowResModal(false)} className="rounded-lg p-1 hover:bg-stone-100">
+              <h3 className="font-display text-lg font-bold text-white">Book Dining Table</h3>
+              <button onClick={() => setShowResModal(false)} className="rounded-xl p-1.5 text-zinc-400 hover:bg-white/10">
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <form onSubmit={handleCreateReservation} className="space-y-3">
+            <form onSubmit={handleCreateReservation} className="space-y-3.5">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-stone-600">Guest Name</label>
+                <label className="mb-1 block text-xs font-semibold text-zinc-400">Guest Name</label>
                 <input
-                  className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+                  className="input-dark w-full rounded-xl px-3.5 py-2 text-sm"
                   value={resForm.customerName}
                   onChange={(e) => setResForm({ ...resForm, customerName: e.target.value })}
                   required
@@ -346,20 +383,20 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-stone-600">Phone</label>
+                  <label className="mb-1 block text-xs font-semibold text-zinc-400">Phone</label>
                   <input
-                    className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+                    className="input-dark w-full rounded-xl px-3.5 py-2 text-sm"
                     value={resForm.customerPhone}
                     onChange={(e) => setResForm({ ...resForm, customerPhone: e.target.value })}
                     required
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-stone-600">Party Size</label>
+                  <label className="mb-1 block text-xs font-semibold text-zinc-400">Party Size</label>
                   <input
                     type="number"
                     min="1"
-                    className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+                    className="input-dark w-full rounded-xl px-3.5 py-2 text-sm"
                     value={resForm.partySize}
                     onChange={(e) => setResForm({ ...resForm, partySize: e.target.value })}
                     required
@@ -367,9 +404,9 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-stone-600">Available Table</label>
+                <label className="mb-1 block text-xs font-semibold text-zinc-400">Available Table</label>
                 <select
-                  className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+                  className="input-dark w-full rounded-xl px-3.5 py-2 text-sm"
                   value={resForm.tableId}
                   onChange={(e) => setResForm({ ...resForm, tableId: e.target.value })}
                   required
@@ -383,19 +420,19 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-stone-600">Reservation Date &amp; Time</label>
+                <label className="mb-1 block text-xs font-semibold text-zinc-400">Reservation Date &amp; Time</label>
                 <input
                   type="datetime-local"
-                  className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+                  className="input-dark w-full rounded-xl px-3.5 py-2 text-sm"
                   value={resForm.reservationTime}
                   onChange={(e) => setResForm({ ...resForm, reservationTime: e.target.value })}
                   required
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-stone-600">Notes</label>
+                <label className="mb-1 block text-xs font-semibold text-zinc-400">Notes</label>
                 <input
-                  className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+                  className="input-dark w-full rounded-xl px-3.5 py-2 text-sm"
                   placeholder="Special occasion, dietary notes..."
                   value={resForm.notes}
                   onChange={(e) => setResForm({ ...resForm, notes: e.target.value })}
@@ -403,7 +440,7 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
               </div>
               <button
                 type="submit"
-                className="w-full rounded-xl bg-amber-600 py-2.5 text-sm font-bold text-white hover:bg-amber-700"
+                className="w-full rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 py-2.5 text-sm font-bold text-white shadow-lg shadow-amber-500/20 hover:brightness-110"
               >
                 Confirm Reservation
               </button>
