@@ -165,6 +165,16 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
     }
   }
 
+  async function changeUserRole(target, role) {
+    try {
+      await api.updateUser(target.userId, { role });
+      onNotify(`Updated @${target.username} role to ${role}.`, 'success');
+      await loadReportsAndAdmin();
+    } catch (err) {
+      onNotify(err.message, 'error');
+    }
+  }
+
   function exportSalesCsv() {
     if (!salesReport) return;
     const rows = [
@@ -650,9 +660,25 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
                     <td className="py-3 pr-4 font-semibold text-white">{u.name}</td>
                     <td className="py-3 pr-4 font-mono text-xs text-zinc-400">@{u.username}</td>
                     <td className="py-3 pr-4">
-                      <span className="rounded-full border border-white/10 bg-zinc-900 px-2.5 py-0.5 text-xs font-bold text-zinc-200">
-                        {u.role}
-                      </span>
+                      {isAdmin ? (
+                        <select
+                          aria-label={`Role for ${u.username}`}
+                          className="input-dark rounded-lg px-2.5 py-1 text-xs font-bold"
+                          value={u.role}
+                          onChange={(e) => changeUserRole(u, e.target.value)}
+                        >
+                          <option value="ADMIN">ADMIN</option>
+                          <option value="MANAGER">MANAGER</option>
+                          <option value="WAITER">WAITER</option>
+                          <option value="KITCHEN">KITCHEN</option>
+                          <option value="CASHIER">CASHIER</option>
+                          <option value="CUSTOMER">CUSTOMER</option>
+                        </select>
+                      ) : (
+                        <span className="rounded-full border border-white/10 bg-zinc-900 px-2.5 py-0.5 text-xs font-bold text-zinc-200">
+                          {u.role}
+                        </span>
+                      )}
                     </td>
                     <td className="py-3 pr-4">
                       <span
