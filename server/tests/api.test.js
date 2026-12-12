@@ -280,4 +280,28 @@ describe('Darbar-e-Khaas RMS — Full Integration & SRS Verification', () => {
     assert.equal(limeStockAfter.stockQuantity, expectedQty);
     assert.equal(limeStockAfter.isLowStock, true);
   });
+
+  it('7. Reads and updates restaurant opening/closing hours with RBAC enforcement', async () => {
+    const publicSettings = await api('/api/settings');
+    assert.equal(publicSettings.status, 200);
+    assert.equal(publicSettings.data.openTime, '11:00');
+    assert.equal(publicSettings.data.closeTime, '23:30');
+
+    const waiterAttempt = await api('/api/settings', {
+      method: 'PATCH',
+      token: tokens.waiter,
+      body: { openTime: '10:00', closeTime: '22:00' },
+    });
+    assert.equal(waiterAttempt.status, 403);
+
+    const adminUpdate = await api('/api/settings', {
+      method: 'PATCH',
+      token: tokens.admin,
+      body: { openTime: '10:30', closeTime: '23:45', statusMode: 'OPEN' },
+    });
+    assert.equal(adminUpdate.status, 200);
+    assert.equal(adminUpdate.data.openTime, '10:30');
+    assert.equal(adminUpdate.data.closeTime, '23:45');
+    assert.equal(adminUpdate.data.isOpenNow, true);
+  });
 });

@@ -14,7 +14,7 @@ import {
   UserPlus,
   UtensilsCrossed,
 } from 'lucide-react';
-import { api } from '../api';
+import { api, formatTime12h } from '../api';
 
 export const LOGIN_PORTALS = [
   {
@@ -178,6 +178,20 @@ export function LoginScreen({ onAuthSuccess }) {
   const [phone, setPhone] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [hoursInfo, setHoursInfo] = useState({
+    openTime: '11:00',
+    closeTime: '23:30',
+    isOpenNow: true,
+  });
+
+  useEffect(() => {
+    api
+      .getSettings()
+      .then((s) => {
+        if (s?.openTime && s?.closeTime) setHoursInfo(s);
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const onPopState = () => {
@@ -291,14 +305,28 @@ export function LoginScreen({ onAuthSuccess }) {
             Royal Indian Dining &amp; Culinary Craft
           </p>
 
-          <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-[#1E1611]/75 px-3.5 py-1.5 text-[11px] font-semibold text-amber-100/90 shadow-lg backdrop-blur-md">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-80" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-emerald-400 to-[#FDE68A]" />
-            </span>
-            <span>Live Hospitality OS</span>
-            <span className="text-amber-500/50">·</span>
-            <span className="text-amber-200/80">Connaught Place</span>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-[#1E1611]/75 px-3.5 py-1.5 text-[11px] font-semibold text-amber-100/90 shadow-lg backdrop-blur-md">
+              <span className="relative flex h-2.5 w-2.5">
+                <span
+                  className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-80 ${
+                    hoursInfo.isOpenNow ? 'bg-emerald-400' : 'bg-rose-400'
+                  }`}
+                />
+                <span
+                  className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
+                    hoursInfo.isOpenNow
+                      ? 'bg-gradient-to-tr from-emerald-400 to-[#FDE68A]'
+                      : 'bg-rose-500'
+                  }`}
+                />
+              </span>
+              <span>{hoursInfo.isOpenNow ? 'Open Now' : 'Closed Now'}</span>
+              <span className="text-amber-500/50">·</span>
+              <span className="font-mono text-[#FDE68A]/90">
+                {formatTime12h(hoursInfo.openTime)} – {formatTime12h(hoursInfo.closeTime)}
+              </span>
+            </div>
           </div>
         </div>
 

@@ -240,3 +240,12 @@ export const auditLogs = pgTable('audit_logs', {
   details: text('details').notNull(),
   timestamp: timestamp('timestamp').notNull().defaultNow(),
 });
+
+export const restaurantSettings = pgTable('restaurant_settings', {
+  settingId: bigserial('setting_id', { mode: 'number' }).primaryKey(),
+  restaurantName: varchar('restaurant_name', { length: 120 }).notNull().default('Darbar-e-Khaas'),
+  openTime: varchar('open_time', { length: 10 }).notNull().default('11:00'),
+  closeTime: varchar('close_time', { length: 10 }).notNull().default('23:30'),
+  statusMode: varchar('status_mode', { length: 12 }).notNull().default('AUTO'),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+});

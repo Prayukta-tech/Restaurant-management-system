@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Calendar, MessageSquareHeart, Receipt, Search, ShoppingBag, Sparkles, Star } from 'lucide-react';
-import { api, formatINR } from '../api';
+import { Calendar, Clock, MessageSquareHeart, Receipt, Search, ShoppingBag, Sparkles, Star } from 'lucide-react';
+import { api, formatINR, formatTime12h } from '../api';
 import { ThermalInvoiceModal } from '../components/ThermalInvoiceModal';
 
-export function CustomerPortalView({ user, menu, tables, orders, onRefresh, onNotify }) {
+export function CustomerPortalView({ user, menu, tables, orders, settings, onRefresh, onNotify }) {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('ALL');
   const [cart, setCart] = useState([]);
@@ -122,6 +122,19 @@ export function CustomerPortalView({ user, menu, tables, orders, onRefresh, onNo
             <p className="mt-1 text-sm text-zinc-400">
               Browse our live kitchen menu, reserve a table, and track your order in real time.
             </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-bold ${
+                  settings?.isOpenNow
+                    ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-300'
+                    : 'border-rose-500/35 bg-rose-500/15 text-rose-300'
+                }`}
+              >
+                <Clock className="h-3.5 w-3.5" />
+                {settings?.isOpenNow ? 'Open Now' : 'Closed'} ·{' '}
+                {formatTime12h(settings?.openTime || '11:00')} – {formatTime12h(settings?.closeTime || '23:30')}
+              </span>
+            </div>
           </div>
           <div className="rounded-2xl border border-white/10 bg-black/60 px-5 py-3 text-right">
             <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">

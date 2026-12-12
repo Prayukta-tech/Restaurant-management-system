@@ -118,7 +118,20 @@ export const api = {
   getFeedback: () => request('/api/feedback'),
   submitFeedback: (body) => request('/api/feedback', { method: 'POST', body }),
   getAuditLogs: () => request('/api/audit-logs'),
+
+  getSettings: () => request('/api/settings'),
+  updateSettings: (body) => request('/api/settings', { method: 'PATCH', body }),
 };
+
+export function formatTime12h(hhmm = '11:00') {
+  const [hStr, mStr] = String(hhmm).split(':');
+  const h = Number(hStr);
+  const m = Number(mStr);
+  if (!Number.isFinite(h) || !Number.isFinite(m)) return hhmm;
+  const suffix = h >= 12 ? 'PM' : 'AM';
+  const hour12 = h % 12 === 0 ? 12 : h % 12;
+  return `${hour12}:${String(m).padStart(2, '0')} ${suffix}`;
+}
 
 export function formatINR(amount) {
   return `₹${Number(amount || 0).toLocaleString('en-IN', {

@@ -15,6 +15,7 @@ import { createInventoryReportsRouter } from './routes/inventoryReports.js';
 import { createKdsRouter } from './routes/kds.js';
 import { createMenuRouter } from './routes/menu.js';
 import { createOrdersRouter } from './routes/orders.js';
+import { createSettingsRouter } from './routes/settings.js';
 import { createTablesRouter } from './routes/tables.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -53,6 +54,7 @@ export async function createApp({ databaseUrl, dataDir, seed = true } = {}) {
   app.use('/api', createBillingRouter(dbConn.db, auth, io));
   app.use('/api', createInventoryReportsRouter(dbConn.db, auth, io));
   app.use('/api', createFeedbackAuditRouter(dbConn.db, auth));
+  app.use('/api', createSettingsRouter(dbConn.db, auth, io));
 
   app.use('/api', (req, res) => {
     res.status(404).json({ error: 'API endpoint not found' });

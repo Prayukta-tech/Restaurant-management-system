@@ -13,7 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { io as createSocket } from 'socket.io-client';
-import { api, clearAuth, getStoredAuth, saveAuth } from './api';
+import { api, clearAuth, formatTime12h, getStoredAuth, saveAuth } from './api';
 import { LoginScreen } from './components/LoginScreen';
 import { AdminControlView } from './views/AdminControlView';
 import { CashierBillingView } from './views/CashierBillingView';
@@ -58,6 +58,7 @@ export default function App() {
   const [kdsTickets, setKdsTickets] = useState([]);
   const [payments, setPayments] = useState([]);
   const [inventory, setInventory] = useState([]);
+  const [settings, setSettings] = useState({ openTime: '11:00', closeTime: '23:30', statusMode: 'AUTO', isOpenNow: true });
   const [toast, setToast] = useState(null);
 
   const user = auth.user;
@@ -88,6 +89,7 @@ export default function App() {
         api.getTables().then(setTables),
         api.getMenu().then(setMenu),
         api.getOrders().then(setOrders),
+        api.getSettings().then(setSettings),
       ];
 
       if (['ADMIN', 'MANAGER', 'WAITER', 'CASHIER', 'CUSTOMER'].includes(role)) {
@@ -137,6 +139,13 @@ export default function App() {
     socket.on('ORDER_UPDATED', () => refreshData());
     socket.on('TABLE_UPDATED', () => refreshData());
     socket.on('PAYMENT_SETTLED', () => refreshData());
+    socket.on('SETTINGS_UPDATED', (nextSettings) => {
+      setSettings(nextSettings);
+      notify(
+        `Hours updated: ${formatTime12h(nextSettings.openTime)} – ${formatTime12h(nextSettings.closeTime)}`,
+        'success'
+      );
+    });
     socket.on('LOW_STOCK_ALERT', (alerts) => {
       if (Array.isArray(alerts) && alerts.length > 0) {
         notify(`Low-Stock Alert: ${alerts.map((a) => a.itemName).join(', ')}`, 'error');
@@ -244,6 +253,20 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <span
+              className={`hidden items-center gap-1.5 rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold md:inline-flex ${
+                settings.isOpenNow
+                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                  : 'border-rose-500/30 bg-rose-500/10 text-rose-300'
+              }`}
+              title="Restaurant Operating Hours"
+            >
+              <span>{settings.isOpenNow ? 'OPEN' : 'CLOSED'}</span>
+              <span className="text-amber-500/50">·</span>
+              <span className="text-[#FDE68A]">
+                {formatTime12h(settings.openTime)}–{formatTime12h(settings.closeTime)}
+              </span>
+            </span>
             <LiveClock />
             {user.role === 'ADMIN' && (
               <select
@@ -348,6 +371,7 @@ export default function App() {
             user={user}
             menu={menu}
             inventory={inventory}
+            settings={settings}
             onRefresh={refreshData}
             onNotify={notify}
           />
@@ -359,6 +383,7 @@ export default function App() {
             menu={menu}
             tables={tables}
             orders={orders}
+            settings={settings}
             onRefresh={refreshData}
             onNotify={notify}
           />

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   BarChart3,
+  Clock,
   Download,
   Minus,
   Package,
@@ -12,9 +13,9 @@ import {
   UserPlus,
   Utensils,
 } from 'lucide-react';
-import { api, formatINR } from '../api';
+import { api, formatINR, formatTime12h } from '../api';
 
-export function AdminControlView({ user, menu, inventory, onRefresh, onNotify }) {
+export function AdminControlView({ user, menu, inventory, settings, onRefresh, onNotify }) {
   const [tab, setTab] = useState('reports');
   const [fromDate, setFromDate] = useState('');
   const [toDate, setToDate] = useState('');
@@ -46,8 +47,37 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
     password: 'password123',
     role: 'WAITER',
   });
+  const [hoursForm, setHoursForm] = useState({
+    openTime: settings?.openTime || '11:00',
+    closeTime: settings?.closeTime || '23:30',
+    statusMode: settings?.statusMode || 'AUTO',
+  });
+
+  useEffect(() => {
+    if (settings) {
+      setHoursForm({
+        openTime: settings.openTime,
+        closeTime: settings.closeTime,
+        statusMode: settings.statusMode,
+      });
+    }
+  }, [settings]);
 
   const isAdmin = user.role === 'ADMIN';
+
+  async function handleSaveHours(e) {
+    e.preventDefault();
+    try {
+      await api.updateSettings(hoursForm);
+      onNotify(
+        `Operating hours saved (${formatTime12h(hoursForm.openTime)} – ${formatTime12h(hoursForm.closeTime)})`,
+        'success'
+      );
+      await onRefresh();
+    } catch (err) {
+      onNotify(err.message, 'error');
+    }
+  }
 
   async function loadReportsAndAdmin() {
     try {
@@ -210,6 +240,68 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
 
   return (
     <div className="space-y-6">
+      <form
+        onSubmit={handleSaveHours}
+        className="glass-panel flex flex-wrap items-end justify-between gap-4 rounded-2xl p-4"
+      >
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15 text-[#F59E0B]">
+            <Clock className="h-5 w-5" />
+          </span>
+          <div>
+            <div className="text-sm font-bold text-white">Restaurant Opening &amp; Closing Hours</div>
+            <div className="text-xs text-amber-200/70">
+              Currently{' '}
+              <strong className={settings?.isOpenNow ? 'text-emerald-400' : 'text-rose-400'}>
+                {settings?.isOpenNow ? 'OPEN' : 'CLOSED'}
+              </strong>{' '}
+              ({formatTime12h(hoursForm.openTime)} – {formatTime12h(hoursForm.closeTime)})
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-end gap-3">
+          <div>
+            <label className="mb-1 block text-[11px] font-semibold text-amber-200/75">Open Time</label>
+            <input
+              type="time"
+              className="input-dark rounded-xl px-3 py-1.5 font-mono text-xs"
+              value={hoursForm.openTime}
+              onChange={(e) => setHoursForm({ ...hoursForm, openTime: e.target.value })}
+              required
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-[11px] font-semibold text-amber-200/75">Close Time</label>
+            <input
+              type="time"
+              className="input-dark rounded-xl px-3 py-1.5 font-mono text-xs"
+              value={hoursForm.closeTime}
+              onChange={(e) => setHoursForm({ ...hoursForm, closeTime: e.target.value })}
+              required
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-[11px] font-semibold text-amber-200/75">Mode</label>
+            <select
+              className="input-dark rounded-xl px-3 py-1.5 text-xs font-semibold"
+              value={hoursForm.statusMode}
+              onChange={(e) => setHoursForm({ ...hoursForm, statusMode: e.target.value })}
+            >
+              <option value="AUTO">Auto (By Hours)</option>
+              <option value="OPEN">Force Open</option>
+              <option value="CLOSED">Force Closed</option>
+            </select>
+          </div>
+          <button
+            type="submit"
+            className="btn-royal-sheen rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EA580C] px-4 py-2 text-xs font-bold text-white shadow hover:brightness-110"
+          >
+            Save Hours
+          </button>
+        </div>
+      </form>
+
       <div className="glass-panel flex flex-wrap gap-2 rounded-2xl p-3">
         {tabs.map((t) => {
           const Icon = t.icon;
