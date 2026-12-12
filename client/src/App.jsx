@@ -138,6 +138,7 @@ export default function App() {
     });
     socket.on('ORDER_UPDATED', () => refreshData());
     socket.on('TABLE_UPDATED', () => refreshData());
+    socket.on('RESERVATION_UPDATED', () => refreshData());
     socket.on('PAYMENT_SETTLED', () => refreshData());
     socket.on('SETTINGS_UPDATED', (nextSettings) => {
       setSettings(nextSettings);
@@ -382,6 +383,7 @@ export default function App() {
             user={user}
             menu={menu}
             tables={tables}
+            reservations={reservations}
             orders={orders}
             settings={settings}
             onRefresh={refreshData}

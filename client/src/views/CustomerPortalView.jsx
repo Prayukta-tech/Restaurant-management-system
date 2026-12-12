@@ -3,19 +3,37 @@ import { Calendar, Clock, MessageSquareHeart, Receipt, Search, ShoppingBag, Spar
 import { api, formatINR, formatTime12h } from '../api';
 import { ThermalInvoiceModal } from '../components/ThermalInvoiceModal';
 
-export function CustomerPortalView({ user, menu, tables, orders, settings, onRefresh, onNotify }) {
+export function CustomerPortalView({
+  user,
+  menu,
+  tables,
+  reservations = [],
+  orders,
+  settings,
+  onRefresh,
+  onNotify,
+}) {
+  const myResStorageKey = `rms_guest_res_${user.userId}`;
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('ALL');
   const [cart, setCart] = useState([]);
   const [orderType, setOrderType] = useState('TAKEAWAY');
   const [tableId, setTableId] = useState('');
   const [resForm, setResForm] = useState({
-    customerPhone: '+91-9876543210',
+    customerPhone: user.username === 'customer' ? '+91-9876543210' : '',
     partySize: '2',
     tableId: '',
     reservationTime: new Date(Date.now() + 7200000).toISOString().slice(0, 16),
     notes: '',
   });
+  const [myBookedIds, setMyBookedIds] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(`rms_guest_res_${user.userId}`) || '[]');
+    } catch {
+      return [];
+    }
+  });
+  const [lastBookedBanner, setLastBookedBanner] = useState(null);
   const [feedbackList, setFeedbackList] = useState([]);
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
@@ -72,20 +90,47 @@ export function CustomerPortalView({ user, menu, tables, orders, settings, onRef
   async function bookTable(e) {
     e.preventDefault();
     try {
-      await api.createReservation({
+      const targetTableId = Number(resForm.tableId || availableTables[0]?.tableId);
+      const created = await api.createReservation({
         customerName: user.name,
         customerPhone: resForm.customerPhone,
         partySize: Number(resForm.partySize),
-        tableId: Number(resForm.tableId || availableTables[0]?.tableId),
+        tableId: targetTableId,
         reservationTime: resForm.reservationTime,
         notes: resForm.notes,
       });
-      onNotify('Table reservation confirmed!', 'success');
+      const updatedIds = [...new Set([created.reservationId, ...myBookedIds])];
+      setMyBookedIds(updatedIds);
+      localStorage.setItem(myResStorageKey, JSON.stringify(updatedIds));
+      setLastBookedBanner(
+        `Confirmed! Table ${created.tableNumber} reserved for ${created.partySize} guests.`
+      );
+      setResForm((prev) => ({ ...prev, tableId: '', notes: '' }));
+      onNotify(`Reservation confirmed for Table ${created.tableNumber}!`, 'success');
       await onRefresh();
     } catch (err) {
       onNotify(err.message, 'error');
     }
   }
+
+  async function cancelMyReservation(reservationId) {
+    try {
+      await api.updateReservation(reservationId, { status: 'CANCELLED' });
+      onNotify('Reservation cancelled and table released.', 'success');
+      await onRefresh();
+    } catch (err) {
+      onNotify(err.message, 'error');
+    }
+  }
+
+  const myReservations = useMemo(() => {
+    const lowerName = (user.name || '').trim().toLowerCase();
+    return reservations.filter(
+      (r) =>
+        myBookedIds.includes(r.reservationId) ||
+        (lowerName && r.customerName?.trim().toLowerCase() === lowerName)
+    );
+  }, [reservations, myBookedIds, user.name]);
 
   async function submitReview(e) {
     e.preventDefault();
@@ -272,10 +317,15 @@ export function CustomerPortalView({ user, menu, tables, orders, settings, onRef
             <h3 className="mb-3 flex items-center gap-2 text-base font-bold text-white">
               <Calendar className="h-4 w-4 text-amber-400" /> Reserve a Table ({availableTables.length} free)
             </h3>
+            {lastBookedBanner && (
+              <div className="mb-3 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-200">
+                {lastBookedBanner}
+              </div>
+            )}
             <div className="space-y-2.5 text-xs">
               <input
                 className="input-dark w-full rounded-xl px-3 py-2"
-                placeholder="Phone"
+                placeholder="Your phone (e.g. +91-98XXXXXXXX)"
                 value={resForm.customerPhone}
                 onChange={(e) => setResForm({ ...resForm, customerPhone: e.target.value })}
                 required
@@ -312,12 +362,72 @@ export function CustomerPortalView({ user, menu, tables, orders, settings, onRef
               <button
                 type="submit"
                 disabled={availableTables.length === 0}
-                className="w-full rounded-xl border border-white/15 bg-zinc-900 py-2.5 font-bold text-white hover:bg-zinc-800"
+                className="btn-royal-sheen w-full rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EA580C] py-2.5 font-bold text-white shadow hover:brightness-110 disabled:opacity-45"
               >
                 Book Reservation
               </button>
             </div>
           </form>
+
+          <div className="glass-panel rounded-2xl p-5">
+            <h3 className="mb-3 flex items-center justify-between text-base font-bold text-white">
+              <span>My Table Reservations</span>
+              <span className="rounded-full border border-amber-500/30 bg-amber-500/15 px-2.5 py-0.5 font-mono text-[11px] text-[#FDE68A]">
+                {myReservations.length}
+              </span>
+            </h3>
+            {myReservations.length === 0 ? (
+              <p className="text-xs text-zinc-400">
+                No reservations under your account yet. Book a free table above!
+              </p>
+            ) : (
+              <div className="space-y-2.5">
+                {myReservations.map((res) => (
+                  <div
+                    key={res.reservationId}
+                    className="rounded-xl border border-amber-500/20 bg-[#120D0A]/80 p-3 text-xs"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-sm font-extrabold text-[#FDE68A]">
+                        Table {res.tableNumber}{' '}
+                        <span className="font-sans text-[11px] font-normal text-amber-200/70">
+                          ({res.section})
+                        </span>
+                      </span>
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${
+                          res.status === 'CONFIRMED'
+                            ? 'border-amber-500/40 bg-amber-500/15 text-[#FDE68A]'
+                            : res.status === 'SEATED'
+                            ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                            : res.status === 'CANCELLED'
+                            ? 'border-rose-500/40 bg-rose-500/15 text-rose-300'
+                            : 'border-white/15 bg-zinc-900 text-zinc-300'
+                        }`}
+                      >
+                        {res.status}
+                      </span>
+                    </div>
+                    <div className="mt-1 flex items-center justify-between text-amber-100/75">
+                      <span>{res.partySize} guests</span>
+                      <span className="font-mono text-[11px]">
+                        {new Date(res.reservationTime).toLocaleString('en-IN')}
+                      </span>
+                    </div>
+                    {res.status === 'CONFIRMED' && (
+                      <button
+                        type="button"
+                        onClick={() => cancelMyReservation(res.reservationId)}
+                        className="mt-2.5 w-full rounded-lg border border-rose-500/30 bg-rose-500/10 py-1.5 text-[11px] font-bold text-rose-300 transition hover:bg-rose-500/20"
+                      >
+                        Cancel Reservation
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 

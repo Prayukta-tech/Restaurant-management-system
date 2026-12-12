@@ -274,6 +274,7 @@ export function createTablesRouter(db, auth, io) {
       });
 
       io.emit('TABLE_UPDATED', result.updatedTable);
+      io.emit('RESERVATION_UPDATED', result.reservation);
       res.status(201).json(result.reservation);
     })
   );
@@ -282,12 +283,15 @@ export function createTablesRouter(db, auth, io) {
   router.patch(
     '/reservations/:id',
     auth.requireAuth,
-    auth.requireRole('ADMIN', 'MANAGER', 'WAITER'),
+    auth.requireRole('ADMIN', 'MANAGER', 'WAITER', 'CUSTOMER'),
     asyncHandler(async (req, res) => {
       const reservationId = parseId(req.params.id, 'reservation ID');
       const nextStatus = String(req.body.status || '').toUpperCase();
       if (!VALID_RES_STATUSES.has(nextStatus)) {
         throw new ApiError(400, 'Invalid reservation status');
+      }
+      if (req.user.role === 'CUSTOMER' && nextStatus !== 'CANCELLED') {
+        throw new ApiError(403, 'Guests can only cancel their reservations');
       }
 
       const out = await db.transaction(async (tx) => {
@@ -337,6 +341,7 @@ export function createTablesRouter(db, auth, io) {
       if (out.updatedTable) {
         io.emit('TABLE_UPDATED', out.updatedTable);
       }
+      io.emit('RESERVATION_UPDATED', out.updatedRes);
       res.json(out.updatedRes);
     })
   );
