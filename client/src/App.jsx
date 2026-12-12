@@ -33,6 +33,7 @@ const ALL_TABS = [
 
 export default function App() {
   const [auth, setAuth] = useState(() => getStoredAuth());
+  const [viewAsRole, setViewAsRole] = useState('');
   const [activeTab, setActiveTab] = useState('floor');
   const [posTableId, setPosTableId] = useState('');
   const [socketConnected, setSocketConnected] = useState(false);
@@ -47,11 +48,12 @@ export default function App() {
   const [toast, setToast] = useState(null);
 
   const user = auth.user;
+  const effectiveRole = user?.role === 'ADMIN' && viewAsRole ? viewAsRole : user?.role;
 
   const allowedTabs = useMemo(() => {
     if (!user) return [];
-    return ALL_TABS.filter((t) => t.roles.includes(user.role));
-  }, [user]);
+    return ALL_TABS.filter((t) => t.roles.includes(effectiveRole));
+  }, [user, effectiveRole]);
 
   useEffect(() => {
     if (allowedTabs.length > 0 && !allowedTabs.some((t) => t.id === activeTab)) {
@@ -137,12 +139,17 @@ export default function App() {
   function handleAuthSuccess(token, loggedInUser) {
     saveAuth(token, loggedInUser);
     setAuth({ token, user: loggedInUser });
+    setViewAsRole('');
     const defaultTab = ALL_TABS.find((t) => t.roles.includes(loggedInUser.role));
     if (defaultTab) setActiveTab(defaultTab.id);
+    if (window.location.pathname.endsWith('-login')) {
+      window.history.replaceState({}, '', '/');
+    }
   }
 
   function handleLogout() {
     clearAuth();
+    setViewAsRole('');
     setAuth({ token: null, user: null });
   }
 
@@ -213,6 +220,21 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            {user.role === 'ADMIN' && (
+              <select
+                aria-label="Preview workspace role"
+                value={effectiveRole}
+                onChange={(e) => setViewAsRole(e.target.value)}
+                className="input-dark rounded-xl px-2.5 py-1.5 text-xs font-semibold"
+              >
+                <option value="ADMIN">View: Admin</option>
+                <option value="MANAGER">View: Manager</option>
+                <option value="WAITER">View: Waiter</option>
+                <option value="KITCHEN">View: Kitchen</option>
+                <option value="CASHIER">View: Cashier</option>
+                <option value="CUSTOMER">View: Guest Portal</option>
+              </select>
+            )}
             <span
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold ${
                 socketConnected

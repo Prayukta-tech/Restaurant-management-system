@@ -1,17 +1,103 @@
-import { useState } from 'react';
-import { ChevronDown, Eye, EyeOff, KeyRound, ShieldCheck, UserPlus, UtensilsCrossed } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  ChefHat,
+  ChevronDown,
+  CreditCard,
+  Eye,
+  EyeOff,
+  KeyRound,
+  LayoutGrid,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  UserPlus,
+  UtensilsCrossed,
+} from 'lucide-react';
 import { api } from '../api';
 
-const DEMO_ACCOUNTS = [
-  { username: 'admin', role: 'Admin' },
-  { username: 'manager', role: 'Manager' },
-  { username: 'waiter', role: 'Waiter' },
-  { username: 'kitchen', role: 'Kitchen' },
-  { username: 'cashier', role: 'Cashier' },
-  { username: 'customer', role: 'Guest' },
+export const LOGIN_PORTALS = [
+  {
+    id: 'admin',
+    path: '/admin-login',
+    label: 'Admin',
+    title: 'Admin Control Login',
+    subtitle: 'System administration, RBAC, staff & security audit',
+    icon: ShieldCheck,
+    allowedRoles: ['ADMIN'],
+    demoUser: 'admin',
+    color: 'from-purple-500 to-indigo-600',
+    pillActive: 'border-purple-500/50 bg-purple-500/15 text-purple-300',
+  },
+  {
+    id: 'manager',
+    path: '/manager-login',
+    label: 'Manager',
+    title: 'Manager Operations Login',
+    subtitle: 'Floor oversight, menu CRUD, stock & sales analytics',
+    icon: LayoutGrid,
+    allowedRoles: ['ADMIN', 'MANAGER'],
+    demoUser: 'manager',
+    color: 'from-indigo-500 to-blue-600',
+    pillActive: 'border-indigo-500/50 bg-indigo-500/15 text-indigo-300',
+  },
+  {
+    id: 'waiter',
+    path: '/waiter-login',
+    label: 'Waiter POS',
+    title: 'Waiter POS Terminal Login',
+    subtitle: 'Dining floor plan, table reservations & KOT ordering',
+    icon: ShoppingBag,
+    allowedRoles: ['ADMIN', 'MANAGER', 'WAITER'],
+    demoUser: 'waiter',
+    color: 'from-amber-500 to-orange-600',
+    pillActive: 'border-amber-500/50 bg-amber-500/15 text-amber-300',
+  },
+  {
+    id: 'kitchen',
+    path: '/kitchen-login',
+    label: 'Kitchen KDS',
+    title: 'Kitchen Display (KDS) Login',
+    subtitle: 'Live KOT queue, prep timers & low-stock kitchen alerts',
+    icon: ChefHat,
+    allowedRoles: ['ADMIN', 'MANAGER', 'KITCHEN'],
+    demoUser: 'kitchen',
+    color: 'from-rose-500 to-red-600',
+    pillActive: 'border-rose-500/50 bg-rose-500/15 text-rose-300',
+  },
+  {
+    id: 'cashier',
+    path: '/cashier-login',
+    label: 'Cashier',
+    title: 'Cashier & Billing Login',
+    subtitle: 'GST checkout, UPI/Card/Cash & 80mm thermal receipts',
+    icon: CreditCard,
+    allowedRoles: ['ADMIN', 'MANAGER', 'CASHIER'],
+    demoUser: 'cashier',
+    color: 'from-emerald-500 to-teal-600',
+    pillActive: 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300',
+  },
+  {
+    id: 'customer',
+    path: '/guest-login',
+    label: 'Guest Portal',
+    title: 'Guest Dining & Order Login',
+    subtitle: 'Digital menu, table booking, live tracking & reviews',
+    icon: Sparkles,
+    allowedRoles: ['CUSTOMER', 'ADMIN', 'MANAGER'],
+    demoUser: 'customer',
+    color: 'from-sky-500 to-cyan-600',
+    pillActive: 'border-sky-500/50 bg-sky-500/15 text-sky-300',
+  },
 ];
 
+function resolvePortalFromPath(pathname) {
+  return LOGIN_PORTALS.find((p) => p.path === pathname) || LOGIN_PORTALS[2]; // default to Waiter/Main or Admin
+}
+
 export function LoginScreen({ onAuthSuccess }) {
+  const [activePortal, setActivePortal] = useState(() =>
+    resolvePortalFromPath(window.location.pathname)
+  );
   const [mode, setMode] = useState('login');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -22,6 +108,25 @@ export function LoginScreen({ onAuthSuccess }) {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    const onPopState = () => {
+      setActivePortal(resolvePortalFromPath(window.location.pathname));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  function selectPortal(portal) {
+    setActivePortal(portal);
+    setMode('login');
+    setError('');
+    setUsername('');
+    setPassword('');
+    if (window.location.pathname !== portal.path) {
+      window.history.pushState({}, '', portal.path);
+    }
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
@@ -31,6 +136,15 @@ export function LoginScreen({ onAuthSuccess }) {
         mode === 'login'
           ? await api.login({ username, password })
           : await api.register({ name, username, password, phone });
+
+      if (mode === 'login' && !activePortal.allowedRoles.includes(res.user.role)) {
+        setError(
+          `Account @${res.user.username} (${res.user.role}) cannot access ${activePortal.label}. Switch to the matching login tab above.`
+        );
+        setLoading(false);
+        return;
+      }
+
       onAuthSuccess(res.token, res.user);
     } catch (err) {
       setError(err.message);
@@ -39,55 +153,93 @@ export function LoginScreen({ onAuthSuccess }) {
     }
   }
 
-  function fillCredentials(demoUsername) {
+  function autofillCurrentPortal() {
     setMode('login');
-    setUsername(demoUsername);
+    setUsername(activePortal.demoUser);
     setPassword('password123');
     setError('');
   }
 
+  const PortalIcon = activePortal.icon;
+
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#050507] px-4 py-10 text-zinc-100">
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[36rem] -translate-x-1/2 rounded-full bg-amber-500/15 blur-[140px]" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[38rem] -translate-x-1/2 rounded-full bg-amber-500/15 blur-[140px]" />
 
-      <div className="relative w-full max-w-md">
-        <div className="mb-7 flex flex-col items-center text-center">
-          <div className="mb-3.5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-xl shadow-amber-500/25">
-            <UtensilsCrossed className="h-7 w-7" />
+      <div className="relative w-full max-w-2xl">
+        <div className="mb-6 flex flex-col items-center text-center">
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-xl shadow-amber-500/25">
+            <UtensilsCrossed className="h-6 w-6" />
           </div>
           <h1 className="font-display text-3xl font-bold tracking-tight text-white">
             The Grand Gourmet
           </h1>
           <p className="mt-1 text-xs font-medium text-zinc-400">
-            Connaught Place · Fine Indian Dining &amp; Hospitality OS
+            Select your portal to sign in and enter the system
           </p>
         </div>
 
-        <div className="glass-panel rounded-3xl p-7">
-          <div className="mb-6 grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-black/60 p-1.5">
-            <button
-              type="button"
-              onClick={() => { setMode('login'); setError(''); }}
-              className={`rounded-xl py-2.5 text-xs font-bold transition ${
-                mode === 'login'
-                  ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
+        <div className="mb-5 flex flex-wrap items-center justify-center gap-2">
+          {LOGIN_PORTALS.map((portal) => {
+            const Icon = portal.icon;
+            const isSelected = activePortal.id === portal.id;
+            return (
+              <button
+                key={portal.id}
+                type="button"
+                onClick={() => selectPortal(portal)}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                  isSelected
+                    ? portal.pillActive
+                    : 'border-white/10 bg-zinc-950/80 text-zinc-400 hover:border-white/20 hover:text-white'
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5" />
+                <span>{portal.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="glass-panel mx-auto max-w-md rounded-3xl p-7">
+          <div className="mb-5 flex items-center gap-3 border-b border-white/10 pb-4">
+            <div
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${activePortal.color} text-white shadow-lg`}
             >
-              Sign In
-            </button>
-            <button
-              type="button"
-              onClick={() => { setMode('register'); setError(''); }}
-              className={`rounded-xl py-2.5 text-xs font-bold transition ${
-                mode === 'register'
-                  ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              Create Account
-            </button>
+              <PortalIcon className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="text-base font-extrabold text-white">{activePortal.title}</h2>
+              <p className="text-[11px] text-zinc-400">{activePortal.subtitle}</p>
+            </div>
           </div>
+
+          {activePortal.id === 'customer' && (
+            <div className="mb-5 grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-black/60 p-1.5">
+              <button
+                type="button"
+                onClick={() => { setMode('login'); setError(''); }}
+                className={`rounded-xl py-2 text-xs font-bold transition ${
+                  mode === 'login'
+                    ? 'bg-gradient-to-r from-sky-500 to-cyan-600 text-white shadow'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                Guest Sign In
+              </button>
+              <button
+                type="button"
+                onClick={() => { setMode('register'); setError(''); }}
+                className={`rounded-xl py-2 text-xs font-bold transition ${
+                  mode === 'register'
+                    ? 'bg-gradient-to-r from-sky-500 to-cyan-600 text-white shadow'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                Create Account
+              </button>
+            </div>
+          )}
 
           {error && (
             <div className="mb-4 rounded-2xl border border-rose-500/40 bg-rose-950/60 px-4 py-3 text-xs font-semibold text-rose-200">
@@ -96,7 +248,7 @@ export function LoginScreen({ onAuthSuccess }) {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {mode === 'register' && (
+            {mode === 'register' && activePortal.id === 'customer' && (
               <>
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-zinc-300">
@@ -130,7 +282,7 @@ export function LoginScreen({ onAuthSuccess }) {
               </label>
               <input
                 className="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm"
-                placeholder="Enter your username"
+                placeholder={`e.g. ${activePortal.demoUser}`}
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 autoComplete="username"
@@ -166,13 +318,13 @@ export function LoginScreen({ onAuthSuccess }) {
             <button
               type="submit"
               disabled={loading}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 py-3 text-sm font-bold text-white shadow-lg shadow-amber-500/20 transition hover:brightness-110 disabled:opacity-50"
+              className={`mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r ${activePortal.color} py-3 text-sm font-bold text-white shadow-lg transition hover:brightness-110 disabled:opacity-50`}
             >
               {mode === 'login' ? <KeyRound className="h-4 w-4" /> : <UserPlus className="h-4 w-4" />}
               {loading
-                ? 'Signing in...'
+                ? 'Authenticating...'
                 : mode === 'login'
-                ? 'Sign In to Website'
+                ? `Sign In to ${activePortal.label}`
                 : 'Create Guest Account'}
             </button>
           </form>
@@ -184,28 +336,27 @@ export function LoginScreen({ onAuthSuccess }) {
                 onClick={() => setShowHints((s) => !s)}
                 className="flex w-full items-center justify-between text-xs font-medium text-zinc-400 hover:text-zinc-200"
               >
-                <span>Need demo login credentials?</span>
+                <span>Need demo login credentials for {activePortal.label}?</span>
                 <ChevronDown className={`h-3.5 w-3.5 transition-transform ${showHints ? 'rotate-180' : ''}`} />
               </button>
 
               {showHints && (
-                <div className="mt-3 rounded-2xl border border-white/10 bg-black/60 p-3">
-                  <div className="mb-2 text-[11px] text-zinc-400">
-                    Click to autofill (password:{' '}
-                    <code className="font-mono text-amber-300">password123</code>):
+                <div className="mt-3 flex items-center justify-between rounded-2xl border border-white/10 bg-black/60 p-3 text-xs">
+                  <div>
+                    <div className="text-zinc-400">
+                      User: <code className="font-mono text-white">{activePortal.demoUser}</code>
+                    </div>
+                    <div className="text-zinc-400">
+                      Pass: <code className="font-mono text-amber-300">password123</code>
+                    </div>
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {DEMO_ACCOUNTS.map((acc) => (
-                      <button
-                        key={acc.username}
-                        type="button"
-                        onClick={() => fillCredentials(acc.username)}
-                        className="rounded-lg border border-white/10 bg-zinc-900 px-2.5 py-1 text-[11px] font-semibold text-zinc-300 transition hover:border-amber-500/50 hover:text-white"
-                      >
-                        {acc.role} <span className="font-mono text-zinc-500">@{acc.username}</span>
-                      </button>
-                    ))}
-                  </div>
+                  <button
+                    type="button"
+                    onClick={autofillCurrentPortal}
+                    className="rounded-xl border border-white/15 bg-zinc-900 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-zinc-800"
+                  >
+                    Autofill
+                  </button>
                 </div>
               )}
             </div>
@@ -214,7 +365,7 @@ export function LoginScreen({ onAuthSuccess }) {
 
         <div className="mt-5 flex items-center justify-center gap-2 text-[11px] text-zinc-500">
           <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
-          Protected by JWT Authentication &amp; Role-Based Access Control
+          Route: <code className="font-mono text-zinc-400">{activePortal.path}</code> · JWT &amp; RBAC Protected
         </div>
       </div>
     </div>
