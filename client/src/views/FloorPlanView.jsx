@@ -3,10 +3,10 @@ import { CalendarPlus, CheckCircle2, Plus, Users, X } from 'lucide-react';
 import { api, formatINR } from '../api';
 
 const STATUS_STYLE = {
-  AVAILABLE: 'border-emerald-500 bg-emerald-50 text-emerald-950',
-  OCCUPIED: 'border-rose-500 bg-rose-50 text-rose-950',
-  RESERVED: 'border-amber-500 bg-amber-50 text-amber-950',
-  CLEANING: 'border-sky-500 bg-sky-50 text-sky-950',
+  AVAILABLE: 'border-emerald-500/80 bg-emerald-950/45 text-emerald-50',
+  OCCUPIED: 'border-rose-500/80 bg-rose-950/45 text-rose-50',
+  RESERVED: 'border-amber-500/80 bg-amber-950/45 text-amber-50',
+  CLEANING: 'border-sky-500/80 bg-sky-950/45 text-sky-50',
 };
 
 const BADGE_STYLE = {

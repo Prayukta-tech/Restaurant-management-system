@@ -160,7 +160,7 @@ export default function App() {
   const lowStockItems = inventory.filter((i) => i.isLowStock);
 
   return (
-    <div className="min-h-screen bg-stone-100 text-stone-900">
+    <div className="min-h-screen bg-black text-stone-100">
       <header className="no-print sticky top-0 z-30 border-b border-stone-800 bg-stone-950 text-white shadow-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-3">
