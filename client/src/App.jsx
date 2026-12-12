@@ -234,7 +234,7 @@ export default function App() {
               onClick={handleLogout}
               className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-zinc-200 transition hover:border-white/20 hover:bg-zinc-800"
             >
-              <LogOut className="h-3.5 w-3.5" /> Switch Role
+              <LogOut className="h-3.5 w-3.5" /> Sign Out
             </button>
           </div>
         </div>
