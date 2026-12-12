@@ -238,7 +238,7 @@ export function LoginScreen({ onAuthSuccess }) {
   const activeDish = SIGNATURE_HIGHLIGHTS[highlightIdx];
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#120D0A] px-4 py-8 text-amber-50">
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#120D0A] px-4 py-8 text-amber-50">
       {/* Subtle full-bleed ambient fine-dining backdrop + espresso radial vignette */}
       <div
         className="animate-ken-burns pointer-events-none fixed inset-0 bg-cover bg-center opacity-25"
@@ -248,7 +248,7 @@ export function LoginScreen({ onAuthSuccess }) {
         className="pointer-events-none fixed inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 45%, rgba(18, 13, 10, 0.55) 0%, rgba(18, 13, 10, 0.90) 65%, rgba(12, 8, 6, 0.98) 100%)',
+            'radial-gradient(circle at 50% 45%, rgba(18, 13, 10, 0.52) 0%, rgba(18, 13, 10, 0.90) 65%, rgba(12, 8, 6, 0.98) 100%)',
         }}
       />
 
@@ -279,10 +279,10 @@ export function LoginScreen({ onAuthSuccess }) {
         ))}
       </div>
 
-      {/* Editorial Split-Screen Container */}
-      <div className="animate-fade-up relative z-10 grid w-full max-w-6xl items-stretch gap-6 lg:grid-cols-12">
-        {/* Left: Royal Culinary Showcase Card */}
-        <div className="relative hidden min-h-[600px] flex-col justify-between overflow-hidden rounded-[28px] border border-amber-500/25 bg-[#19110C] p-8 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.9)] lg:col-span-6 lg:flex">
+      {/* Centered Vertical Stack: Culinary Showcase Banner ABOVE Login Portal */}
+      <div className="animate-fade-up relative z-10 flex w-full max-w-2xl flex-col items-center gap-6">
+        {/* Top: Royal Culinary Showcase Card */}
+        <div className="relative flex min-h-[290px] w-full flex-col justify-between overflow-hidden rounded-[28px] border border-amber-500/25 bg-[#19110C] p-6 shadow-[0_26px_60px_-15px_rgba(0,0,0,0.9)] sm:p-7">
           <div
             className="animate-ken-burns pointer-events-none absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: "url('/images/darbar-dining-bg.jpg')" }}
@@ -291,19 +291,19 @@ export function LoginScreen({ onAuthSuccess }) {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(18,13,10,0.82) 0%, rgba(18,13,10,0.28) 42%, rgba(18,13,10,0.94) 100%)',
+                'linear-gradient(180deg, rgba(18,13,10,0.82) 0%, rgba(18,13,10,0.30) 45%, rgba(18,13,10,0.94) 100%)',
             }}
           />
-          <div className="pointer-events-none absolute inset-3 rounded-[20px] border border-[#FDE68A]/15" />
+          <div className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-[#FDE68A]/15" />
 
-          {/* Top Editorial Brand Header */}
-          <div className="relative z-10 flex items-start justify-between">
+          {/* Showcase Header */}
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FDE68A] via-[#F59E0B] to-[#EA580C] text-[#120D0A] shadow-[0_0_24px_rgba(245,158,11,0.45)]">
-                <UtensilsCrossed className="h-6 w-6" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FDE68A] via-[#F59E0B] to-[#EA580C] text-[#120D0A] shadow-[0_0_24px_rgba(245,158,11,0.45)]">
+                <UtensilsCrossed className="h-5 w-5" />
               </div>
               <div>
-                <h1 className="font-display bg-gradient-to-r from-[#FDE68A] via-[#F59E0B] to-[#EA580C] bg-clip-text text-2xl font-extrabold tracking-wide text-transparent">
+                <h1 className="font-display bg-gradient-to-r from-[#FDE68A] via-[#F59E0B] to-[#EA580C] bg-clip-text text-2xl font-extrabold tracking-wide text-transparent sm:text-3xl">
                   Darbar-e-Khaas
                 </h1>
                 <p className="font-serif-italic text-xs italic text-amber-100/80">
@@ -321,61 +321,46 @@ export function LoginScreen({ onAuthSuccess }) {
             </div>
           </div>
 
-          {/* Bottom Rotating Chef's Signature Showcase */}
-          <div className="relative z-10 space-y-4">
-            <div className="rounded-2xl border border-amber-400/20 bg-[#140E0A]/80 p-5 backdrop-blur-md">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
-                  <Flame className="h-3.5 w-3.5" /> {activeDish.course}
-                </span>
-                <span className="font-mono text-sm font-extrabold text-[#FDE68A]">
-                  {activeDish.price}
-                </span>
-              </div>
-              <h2 className="font-serif-italic mt-1.5 text-2xl font-bold text-white">
-                {activeDish.dish}
-              </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-amber-100/75">
-                {activeDish.note}
-              </p>
+          {/* Rotating Signature Dish Highlight */}
+          <div className="relative z-10 mt-10 rounded-2xl border border-amber-400/20 bg-[#140E0A]/80 p-4 backdrop-blur-md sm:p-5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
+                <Flame className="h-3.5 w-3.5" /> {activeDish.course}
+              </span>
+              <span className="font-mono text-sm font-extrabold text-[#FDE68A]">
+                {activeDish.price}
+              </span>
+            </div>
+            <h2 className="font-serif-italic mt-1 text-xl font-bold text-white sm:text-2xl">
+              {activeDish.dish}
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-amber-100/75">
+              {activeDish.note}
+            </p>
 
-              <div className="mt-4 flex items-center justify-between border-t border-amber-500/15 pt-3">
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-amber-200/70">
-                  <MapPin className="h-3.5 w-3.5 text-[#F59E0B]" /> 42 Connaught Place · New Delhi
-                </span>
-                <div className="flex items-center gap-1.5">
-                  {SIGNATURE_HIGHLIGHTS.map((_, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      onClick={() => setHighlightIdx(i)}
-                      aria-label={`Signature dish ${i + 1}`}
-                      className={`h-1.5 rounded-full transition-all ${
-                        i === highlightIdx ? 'w-6 bg-[#F59E0B]' : 'w-2 bg-amber-500/30 hover:bg-amber-400/60'
-                      }`}
-                    />
-                  ))}
-                </div>
+            <div className="mt-3 flex items-center justify-between border-t border-amber-500/15 pt-2.5">
+              <span className="inline-flex items-center gap-1.5 text-[11px] text-amber-200/70">
+                <MapPin className="h-3.5 w-3.5 text-[#F59E0B]" /> 42 Connaught Place · New Delhi
+              </span>
+              <div className="flex items-center gap-1.5">
+                {SIGNATURE_HIGHLIGHTS.map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => setHighlightIdx(i)}
+                    aria-label={`Signature dish ${i + 1}`}
+                    className={`h-1.5 rounded-full transition-all ${
+                      i === highlightIdx ? 'w-6 bg-[#F59E0B]' : 'w-2 bg-amber-500/30 hover:bg-amber-400/60'
+                    }`}
+                  />
+                ))}
               </div>
             </div>
           </div>
         </div>
 
-        {/* Right: Portal Selector + Frosted Espresso Login Terminal */}
-        <div className="flex flex-col justify-center lg:col-span-6">
-          {/* Mobile-only compact header */}
-          <div className="mb-5 flex flex-col items-center text-center lg:hidden">
-            <div className="mb-2.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FDE68A] via-[#F59E0B] to-[#EA580C] text-[#120D0A] shadow-lg">
-              <UtensilsCrossed className="h-6 w-6" />
-            </div>
-            <h1 className="font-display bg-gradient-to-r from-[#FDE68A] via-[#F59E0B] to-[#EA580C] bg-clip-text text-3xl font-extrabold text-transparent">
-              Darbar-e-Khaas
-            </h1>
-            <p className="font-serif-italic text-xs italic text-amber-200/75">
-              Royal Indian Dining &amp; Culinary Craft
-            </p>
-          </div>
-
+        {/* Bottom: Frosted Espresso Login Portal */}
+        <div className="w-full max-w-lg">
           <div className="relative overflow-hidden rounded-[28px] border border-amber-500/20 bg-[#1E1611]/80 p-7 shadow-[0_28px_60px_-15px_rgba(0,0,0,0.9),0_0_40px_-15px_rgba(245,158,11,0.22)] backdrop-blur-xl">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FDE68A]/75 to-transparent" />
             <MughalCornerMotif className="pointer-events-none absolute -right-4 -top-4 h-24 w-24 rotate-90 opacity-[0.06]" />
