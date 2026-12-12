@@ -141,8 +141,8 @@ export function WaiterPosView({ menu, tables, orders, initialTableId, onRefresh,
                   onClick={() => setCategory(cat)}
                   className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                     category === cat
-                      ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow'
-                      : 'border border-white/10 bg-zinc-900 text-zinc-400 hover:text-white'
+                      ? 'bg-gradient-to-r from-[#F59E0B] to-[#EA580C] text-white shadow-md shadow-amber-500/20'
+                      : 'border border-amber-500/15 bg-[#120D0A]/75 text-amber-100/70 hover:border-amber-400/40 hover:text-[#FDE68A]'
                   }`}
                 >
                   {cat}
@@ -167,35 +167,35 @@ export function WaiterPosView({ menu, tables, orders, initialTableId, onRefresh,
                 type="button"
                 disabled={!item.available}
                 onClick={() => addItem(item)}
-                className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-4 text-left backdrop-blur-md transition-all duration-200 ${
                   item.available
-                    ? 'border-white/10 bg-zinc-950/90 hover:-translate-y-0.5 hover:border-amber-500/60 hover:bg-zinc-900'
-                    : 'cursor-not-allowed border-white/5 bg-zinc-950/40 opacity-45'
+                    ? 'border-amber-500/20 bg-gradient-to-b from-[#231914]/90 to-[#140E0B]/95 hover:-translate-y-0.5 hover:border-amber-400/60 hover:shadow-[0_14px_30px_-12px_rgba(245,158,11,0.28)]'
+                    : 'cursor-not-allowed border-amber-500/10 bg-[#140E0B]/45 opacity-45'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] font-bold text-zinc-400">
+                    <span className="rounded-md border border-amber-500/25 bg-[#120D0A]/80 px-2 py-0.5 font-mono text-[10px] font-bold text-[#FDE68A]/85">
                       {item.itemCode}
                     </span>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-200/55">
                       {item.category}
                     </span>
                   </div>
-                  <h4 className="mt-2.5 text-sm font-bold text-white group-hover:text-amber-300">
+                  <h4 className="mt-2.5 text-sm font-bold text-amber-50 group-hover:text-[#FDE68A]">
                     {item.itemName}
                   </h4>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-400">{item.description}</p>
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-amber-100/65">{item.description}</p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
-                  <span className="font-mono text-sm font-extrabold text-amber-400">
+                <div className="mt-4 flex items-center justify-between border-t border-amber-500/15 pt-3">
+                  <span className="font-mono text-sm font-extrabold text-[#FDE68A]">
                     {formatINR(item.price)}
                   </span>
                   <span
-                    className={`rounded-lg px-2.5 py-1 text-[11px] font-bold ${
+                    className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                       item.available
-                        ? 'bg-emerald-500/15 text-emerald-300 group-hover:bg-amber-500 group-hover:text-white'
+                        ? 'bg-emerald-500/15 text-emerald-300 group-hover:bg-gradient-to-r group-hover:from-[#F59E0B] group-hover:to-[#EA580C] group-hover:text-white'
                         : 'bg-rose-500/15 text-rose-300'
                     }`}
                   >
@@ -350,7 +350,7 @@ export function WaiterPosView({ menu, tables, orders, initialTableId, onRefresh,
           <button
             type="submit"
             disabled={submitting || cart.length === 0}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 py-3 text-xs font-extrabold uppercase tracking-wide text-white shadow-lg shadow-amber-500/20 transition hover:brightness-110 disabled:opacity-45"
+            className="btn-royal-sheen inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EA580C] py-3 text-xs font-extrabold uppercase tracking-wide text-white shadow-lg shadow-amber-500/25 transition hover:brightness-110 active:scale-[0.98] disabled:opacity-45"
           >
             <Send className="h-4 w-4" />
             {submitting ? 'Sending KOT...' : 'Confirm & Send KOT to Kitchen'}
@@ -364,7 +364,7 @@ export function WaiterPosView({ menu, tables, orders, initialTableId, onRefresh,
         </h3>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {activeOrders.map((order) => (
-            <div key={order.orderId} className="rounded-2xl border border-white/10 bg-black/60 p-4">
+            <div key={order.orderId} className="rounded-2xl border border-amber-500/20 bg-[#120D0A]/75 p-4">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-sm font-extrabold text-white">{order.orderNumber}</span>
                 <span className="rounded-full border border-amber-500/30 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">

@@ -107,10 +107,10 @@ export function KitchenKdsView({ tickets, lowStockItems, onRefresh, onNotify }) 
           return (
             <div
               key={col.status}
-              className="flex min-h-[480px] flex-col gap-3 rounded-3xl border border-white/10 bg-zinc-950/75 p-4"
+              className="flex min-h-[480px] flex-col gap-3 rounded-3xl border border-amber-500/15 bg-[#16100C]/80 p-4 backdrop-blur-md"
             >
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-zinc-200">
+              <div className="flex items-center justify-between border-b border-amber-500/15 pb-3">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-amber-100">
                   {col.label}
                 </span>
                 <span className={`rounded-full border px-2.5 py-0.5 font-mono text-xs font-bold ${col.badge}`}>
@@ -147,7 +147,7 @@ export function KitchenKdsView({ tickets, lowStockItems, onRefresh, onNotify }) 
                         .map((item) => (
                           <div
                             key={item.orderItemId}
-                            className="flex items-start justify-between gap-2 rounded-xl border border-white/10 bg-black/60 p-2.5 text-xs"
+                            className="flex items-start justify-between gap-2 rounded-xl border border-amber-500/15 bg-[#120D0A]/75 p-2.5 text-xs"
                           >
                             <div>
                               <div className="font-bold text-white">

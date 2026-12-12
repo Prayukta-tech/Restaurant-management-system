@@ -117,8 +117,8 @@ export function CashierBillingView({ orders, payments, onRefresh, onNotify }) {
                     onClick={() => setSelectedOrderId(String(ord.orderId))}
                     className={`w-full rounded-2xl border p-4 text-left transition ${
                       isSelected
-                        ? 'border-amber-500 bg-amber-500/10 ring-1 ring-amber-500/40'
-                        : 'border-white/10 bg-black/60 hover:border-white/20 hover:bg-zinc-900'
+                        ? 'border-amber-500 bg-amber-500/15 ring-1 ring-amber-400/45'
+                        : 'border-amber-500/15 bg-[#120D0A]/75 hover:border-amber-400/40 hover:bg-[#1E1611]'
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -181,7 +181,7 @@ export function CashierBillingView({ orders, payments, onRefresh, onNotify }) {
                 </button>
               </div>
 
-              <div className="max-h-48 space-y-2 overflow-y-auto rounded-2xl border border-white/10 bg-black/60 p-3.5 text-xs">
+              <div className="max-h-48 space-y-2 overflow-y-auto rounded-2xl border border-amber-500/15 bg-[#120D0A]/75 p-3.5 text-xs">
                 {selectedOrder.items
                   .filter((i) => i.itemStatus !== 'CANCELLED')
                   .map((item) => (
