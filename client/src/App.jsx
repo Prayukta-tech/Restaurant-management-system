@@ -183,14 +183,14 @@ export default function App() {
     <div className="bg-hospitality-canvas relative min-h-screen overflow-x-hidden text-zinc-100">
       <div className="animate-aurora pointer-events-none fixed inset-x-0 -top-24 h-80 bg-gradient-to-b from-amber-500/15 via-orange-500/[0.04] to-transparent blur-2xl" />
 
-      <header className="no-print sticky top-0 z-30 border-b border-white/10 bg-zinc-950/75 backdrop-blur-xl">
+      <header className="no-print sticky top-0 z-30 border-b border-amber-500/15 bg-[#120D0A]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-5 py-3.5">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-lg shadow-amber-500/20">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#FDE68A] via-[#F59E0B] to-[#EA580C] text-[#120D0A] shadow-lg shadow-amber-500/25">
               <UtensilsCrossed className="h-5 w-5" />
             </div>
             <div>
-              <div className="font-display text-base font-bold tracking-tight text-white">
+              <div className="font-display bg-gradient-to-r from-[#FDE68A] via-[#F59E0B] to-[#EA580C] bg-clip-text text-base font-extrabold tracking-wide text-transparent">
                 Darbar-e-Khaas
               </div>
               <div className="flex items-center gap-2 text-[11px] text-zinc-400">
