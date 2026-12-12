@@ -28,7 +28,7 @@ export async function seedDatabase(db) {
   const insertedUsers = await db
     .insert(usersMaster)
     .values([
-      { name: 'Vikramaditya Rao', username: 'admin', passwordHash, role: 'ADMIN', active: true },
+      { name: 'Admin', username: 'admin', passwordHash, role: 'ADMIN', active: true },
       { name: 'Ananya Deshmukh', username: 'manager', passwordHash, role: 'MANAGER', active: true },
       { name: 'Rohan Verma', username: 'waiter', passwordHash, role: 'WAITER', active: true },
       { name: 'Meera Nair', username: 'cashier', passwordHash, role: 'CASHIER', active: true },
@@ -417,7 +417,7 @@ export async function seedDatabase(db) {
       userId: userByRole.ADMIN.userId,
       action: 'SYSTEM_SEED',
       entity: 'DATABASE',
-      details: 'Initialized The Grand Gourmet Restaurant master catalog, tables, and staff accounts.',
+      details: 'Initialized Darbar-e-Khaas master catalog, tables, and staff accounts.',
     },
     {
       userId: userByRole.CASHIER.userId,

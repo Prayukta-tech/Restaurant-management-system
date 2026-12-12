@@ -185,7 +185,7 @@ export function AdminControlView({ user, menu, inventory, onRefresh, onNotify })
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `grand-gourmet-sales-report.csv`;
+    a.download = `darbar-e-khaas-sales-report.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }

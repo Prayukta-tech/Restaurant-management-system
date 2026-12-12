@@ -38,7 +38,7 @@ export function ThermalInvoiceModal({ bill, onClose }) {
         <div className="thermal-receipt mx-auto rounded-xl border border-dashed border-zinc-400 bg-stone-50 p-4 font-mono text-xs text-zinc-900">
           <div className="text-center">
             <div className="text-sm font-bold uppercase tracking-wide">
-              {restaurant?.name || 'The Grand Gourmet Restaurant'}
+              {restaurant?.name || 'Darbar-e-Khaas'}
             </div>
             <div className="text-[11px] text-zinc-600">
               {restaurant?.address || '42 Connaught Place, New Delhi'}
@@ -153,7 +153,7 @@ export function ThermalInvoiceModal({ bill, onClose }) {
           </div>
 
           <div className="mt-3 text-center text-[10px] text-zinc-500">
-            Thank you for dining at The Grand Gourmet!
+            Thank you for dining at Darbar-e-Khaas!
             <br />
             *** Computer Generated Tax Invoice ***
           </div>

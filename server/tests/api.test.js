@@ -3,7 +3,7 @@ import { after, before, describe, it } from 'node:test';
 import { createApp } from '../src/app.js';
 import { DEMO_PASSWORD } from '../src/db/seed.js';
 
-describe('The Grand Gourmet RMS — Full Integration & SRS Verification', () => {
+describe('Darbar-e-Khaas RMS — Full Integration & SRS Verification', () => {
   let server;
   let dbConn;
   let baseUrl;

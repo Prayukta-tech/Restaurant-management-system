@@ -178,10 +178,10 @@ export default function App() {
             </div>
             <div>
               <div className="font-display text-base font-bold tracking-tight text-white">
-                The Grand Gourmet
+                Darbar-e-Khaas
               </div>
               <div className="flex items-center gap-2 text-[11px] text-zinc-400">
-                <span>{user.name}</span>
+                {user.role !== 'ADMIN' && <span>{user.name}</span>}
                 <span className="rounded-md border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-400">
                   {user.role}
                 </span>

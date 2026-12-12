@@ -173,7 +173,7 @@ export function LoginScreen({ onAuthSuccess }) {
             <UtensilsCrossed className="h-6 w-6" />
           </div>
           <h1 className="font-display text-3xl font-bold tracking-tight text-white">
-            The Grand Gourmet
+            Darbar-e-Khaas
           </h1>
           <p className="mt-1 text-xs font-medium text-zinc-400">
             Select your portal to sign in and enter the system

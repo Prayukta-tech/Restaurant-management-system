@@ -47,7 +47,7 @@ export function createBillingRouter(db, auth, io) {
 
       res.json({
         restaurant: {
-          name: 'The Grand Gourmet Restaurant',
+          name: 'Darbar-e-Khaas',
           address: '42 Connaught Place, New Delhi 110001',
           gstin: '07AABCG8421K1Z5',
           phone: '+91-11-4000-8899',

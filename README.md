@@ -1,7 +1,7 @@
 # Restaurant-management-system
 restaurant management system is a web based software application designed to simplify and automate the daily operations of restaurant
 
-## The Grand Gourmet — Enterprise 3-Tier Restaurant Management System (RMS)
+## Darbar-e-Khaas — Enterprise 3-Tier Restaurant Management System (RMS)
 
 A production-ready, full-stack **Restaurant Management System** built on a **3-Tier Client-Server Architecture**:
 
