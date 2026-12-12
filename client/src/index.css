@@ -35,13 +35,58 @@
   }
 }
 
+@keyframes auroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes auroraDriftAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(-4%, 3%, 0) scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-aurora {
+  animation: auroraDrift 11s ease-in-out infinite;
+}
+
+.animate-aurora-alt {
+  animation: auroraDriftAlt 14s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.35s ease-out both;
+}
+
 .bg-hospitality-canvas {
   background-color: #07070c;
   background-image:
-    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(245, 158, 11, 0.20) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 45% at 88% 12%, rgba(234, 88, 12, 0.16) 0%, transparent 55%),
-    radial-gradient(ellipse 55% 45% at 50% 100%, rgba(139, 92, 246, 0.14) 0%, transparent 60%),
-    radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(245, 158, 11, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 45% at 88% 12%, rgba(234, 88, 12, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 45% at 50% 100%, rgba(139, 92, 246, 0.16) 0%, transparent 60%),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
   background-attachment: fixed;
 }

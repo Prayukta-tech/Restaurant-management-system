@@ -110,9 +110,15 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
           </div>
           <div className="mt-1 text-xs text-zinc-400">Ready for immediate walk-ins</div>
         </div>
-        <div className="glass-panel rounded-2xl p-4">
+        <div className="glass-panel rounded-2xl p-4 transition hover:-translate-y-0.5 hover:border-white/20">
           <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Live Occupancy</div>
           <div className="mt-1 font-mono text-2xl font-extrabold text-white">{occupancyPct}%</div>
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-900">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-amber-500 to-orange-500 transition-all duration-500"
+              style={{ width: `${occupancyPct}%` }}
+            />
+          </div>
           <div className="mt-1 text-xs text-zinc-400">{occupiedCount} tables actively dining</div>
         </div>
         <div className="glass-panel rounded-2xl p-4">
@@ -179,7 +185,7 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
         {visibleTables.map((table) => (
           <div
             key={table.tableId}
-            className={`flex flex-col justify-between rounded-2xl border p-4 shadow-lg transition-all ${
+            className={`flex flex-col justify-between rounded-2xl border p-4 shadow-lg transition-all duration-200 hover:-translate-y-0.5 ${
               STATUS_STYLE[table.status] || 'border-white/10 bg-zinc-900'
             }`}
           >
@@ -187,10 +193,13 @@ export function FloorPlanView({ user, tables, reservations, onOpenPosForTable, o
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xl font-extrabold text-white">{table.tableNumber}</span>
                 <span
-                  className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-wide ${
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-wide ${
                     BADGE_STYLE[table.status]
                   }`}
                 >
+                  {table.status === 'OCCUPIED' && (
+                    <span className="h-1.5 w-1.5 animate-ping rounded-full bg-rose-400" />
+                  )}
                   {table.status}
                 </span>
               </div>

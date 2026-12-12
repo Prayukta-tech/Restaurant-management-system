@@ -164,20 +164,24 @@ export function LoginScreen({ onAuthSuccess }) {
 
   return (
     <div className="bg-hospitality-canvas relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-10 text-zinc-100">
-      <div className="pointer-events-none absolute -top-36 left-1/2 h-[28rem] w-[44rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-amber-500/25 via-orange-500/20 to-rose-500/20 blur-[140px]" />
-      <div className="pointer-events-none absolute -bottom-32 right-10 h-80 w-80 rounded-full bg-violet-600/15 blur-[130px]" />
+      <div className="animate-aurora pointer-events-none absolute -top-36 left-1/2 h-[28rem] w-[44rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-amber-500/30 via-orange-500/20 to-rose-500/25 blur-[130px]" />
+      <div className="animate-aurora-alt pointer-events-none absolute -bottom-32 right-10 h-80 w-80 rounded-full bg-violet-600/20 blur-[120px]" />
 
-      <div className="relative w-full max-w-2xl">
+      <div className="animate-fade-up relative w-full max-w-2xl">
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-xl shadow-amber-500/25">
-            <UtensilsCrossed className="h-6 w-6" />
+          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 text-white shadow-xl shadow-amber-500/30 ring-4 ring-amber-500/15">
+            <UtensilsCrossed className="h-7 w-7" />
           </div>
           <h1 className="font-display text-3xl font-bold tracking-tight text-white">
             Darbar-e-Khaas
           </h1>
-          <p className="mt-1 text-xs font-medium text-zinc-400">
-            Select your portal to sign in and enter the system
-          </p>
+          <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            Live Hospitality OS · Select your portal to sign in
+          </div>
         </div>
 
         <div className="mb-5 flex flex-wrap items-center justify-center gap-2">

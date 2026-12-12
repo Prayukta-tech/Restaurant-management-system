@@ -31,6 +31,19 @@ const ALL_TABS = [
   { id: 'customer', label: 'Dining & Order', icon: Sparkles, roles: ['CUSTOMER'] },
 ];
 
+function LiveClock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <span className="hidden rounded-xl border border-white/10 bg-black/50 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-zinc-300 sm:inline-block">
+      {now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+    </span>
+  );
+}
+
 export default function App() {
   const [auth, setAuth] = useState(() => getStoredAuth());
   const [viewAsRole, setViewAsRole] = useState('');
@@ -167,10 +180,10 @@ export default function App() {
   const lowStockItems = inventory.filter((i) => i.isLowStock);
 
   return (
-    <div className="bg-hospitality-canvas min-h-screen text-zinc-100">
-      <div className="pointer-events-none fixed inset-x-0 top-0 h-80 bg-gradient-to-b from-amber-500/10 via-orange-500/[0.03] to-transparent" />
+    <div className="bg-hospitality-canvas relative min-h-screen overflow-x-hidden text-zinc-100">
+      <div className="animate-aurora pointer-events-none fixed inset-x-0 -top-24 h-80 bg-gradient-to-b from-amber-500/15 via-orange-500/[0.04] to-transparent blur-2xl" />
 
-      <header className="no-print sticky top-0 z-30 border-b border-white/10 bg-zinc-950/70 backdrop-blur-xl">
+      <header className="no-print sticky top-0 z-30 border-b border-white/10 bg-zinc-950/75 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-5 py-3.5">
           <div className="flex items-center gap-3.5">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-lg shadow-amber-500/20">
@@ -220,6 +233,7 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <LiveClock />
             {user.role === 'ADMIN' && (
               <select
                 aria-label="Preview workspace role"

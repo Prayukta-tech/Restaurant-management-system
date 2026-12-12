@@ -5,21 +5,23 @@ import { api } from '../api';
 function ElapsedTimer({ since }) {
   const [, setTick] = useState(0);
   useEffect(() => {
-    const id = setInterval(() => setTick((t) => t + 1), 15000);
+    const id = setInterval(() => setTick((t) => t + 1), 1000);
     return () => clearInterval(id);
   }, []);
 
-  const mins = Math.max(0, Math.floor((Date.now() - new Date(since).getTime()) / 60000));
+  const totalSecs = Math.max(0, Math.floor((Date.now() - new Date(since).getTime()) / 1000));
+  const mins = Math.floor(totalSecs / 60);
+  const secs = totalSecs % 60;
   const urgent = mins >= 15;
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-bold ${
         urgent
           ? 'animate-pulse border-rose-500/50 bg-rose-500/20 text-rose-300'
-          : 'border-white/10 bg-zinc-900 text-zinc-300'
+          : 'border-amber-500/30 bg-amber-500/10 text-amber-300'
       }`}
     >
-      <Clock className="h-3 w-3" /> {mins}m
+      <Clock className="h-3 w-3" /> {String(mins).padStart(2, '0')}:{String(secs).padStart(2, '0')}
     </span>
   );
 }
