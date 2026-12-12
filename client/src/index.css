@@ -7,11 +7,15 @@
 
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #07070c;
-    color: #f4f4f5;
+    background-color: #120d0a;
+    color: #fef3c7;
   }
 
   .font-display {
+    font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  }
+
+  .font-serif-italic {
     font-family: 'Playfair Display', Georgia, serif;
   }
 
@@ -24,14 +28,14 @@
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #09090b;
+    background: #120d0a;
   }
   ::-webkit-scrollbar-thumb {
-    background: #3f3f46;
+    background: #443124;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #52525b;
+    background: #78553a;
   }
 }
 
@@ -49,7 +53,7 @@
 @keyframes auroraDriftAlt {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.75;
+    opacity: 0.72;
   }
   50% {
     transform: translate3d(-4%, 3%, 0) scale(1.08);
@@ -57,10 +61,36 @@
   }
 }
 
+@keyframes kenBurnsPan {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-2%, -1.5%, 0);
+  }
+}
+
+@keyframes emberRise {
+  0% {
+    transform: translate3d(0, 20px, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(18px, -130px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -76,35 +106,73 @@
   animation: auroraDriftAlt 14s ease-in-out infinite;
 }
 
+.animate-ken-burns {
+  animation: kenBurnsPan 34s ease-in-out infinite alternate;
+}
+
 .animate-fade-up {
-  animation: fadeUp 0.35s ease-out both;
+  animation: fadeUp 0.4s ease-out both;
+}
+
+.ember-particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fde68a 0%, #f59e0b 55%, transparent 100%);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.75);
+  pointer-events: none;
+  animation: emberRise var(--dur, 9s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.btn-royal-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-royal-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(253, 230, 138, 0.35) 50%,
+    transparent 100%
+  );
+  transition: transform 0.65s ease;
+}
+
+.btn-royal-sheen:hover::after {
+  transform: translateX(120%) skewX(-18deg);
 }
 
 .bg-hospitality-canvas {
-  background-color: #07070c;
+  background-color: #120d0a;
   background-image:
-    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(245, 158, 11, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 72% 52% at 15% 0%, rgba(245, 158, 11, 0.22) 0%, transparent 60%),
     radial-gradient(ellipse 60% 45% at 88% 12%, rgba(234, 88, 12, 0.18) 0%, transparent 55%),
-    radial-gradient(ellipse 55% 45% at 50% 100%, rgba(139, 92, 246, 0.16) 0%, transparent 60%),
-    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+    radial-gradient(ellipse 55% 45% at 50% 100%, rgba(120, 53, 15, 0.24) 0%, transparent 60%),
+    radial-gradient(rgba(253, 230, 138, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
   background-attachment: fixed;
 }
 
 .glass-panel {
-  background: linear-gradient(180deg, rgba(28, 28, 36, 0.78) 0%, rgba(16, 16, 22, 0.88) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(35, 25, 19, 0.8) 0%, rgba(22, 16, 12, 0.9) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(245, 158, 11, 0.18);
   box-shadow:
-    0 20px 44px -16px rgba(0, 0, 0, 0.75),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    0 24px 52px -18px rgba(0, 0, 0, 0.85),
+    0 0 36px -18px rgba(245, 158, 11, 0.18),
+    inset 0 1px 0 rgba(253, 230, 138, 0.14);
 }
 
 .input-dark {
-  background-color: rgba(9, 9, 13, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #f4f4f5;
+  background-color: rgba(14, 10, 8, 0.85);
+  border: 1px solid rgba(245, 158, 11, 0.18);
+  color: #fef3c7;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -115,7 +183,7 @@
 }
 
 .input-dark::placeholder {
-  color: #71717a;
+  color: #9c8270;
 }
 
 .thermal-receipt {

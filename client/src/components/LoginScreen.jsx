@@ -5,6 +5,7 @@ import {
   CreditCard,
   Eye,
   EyeOff,
+  Flame,
   KeyRound,
   LayoutGrid,
   ShieldCheck,
@@ -21,77 +22,149 @@ export const LOGIN_PORTALS = [
     path: '/admin-login',
     label: 'Admin',
     title: 'Admin Control Login',
-    subtitle: 'System administration, RBAC, staff & security audit',
+    tagline: 'Royal command — RBAC, staff governance & security audit',
     icon: ShieldCheck,
     allowedRoles: ['ADMIN'],
     demoUser: 'admin',
-    color: 'from-purple-500 to-indigo-600',
-    pillActive: 'border-purple-500/50 bg-purple-500/15 text-purple-300',
+    btnGradient: 'from-[#F59E0B] via-[#D97706] to-[#B45309]',
+    pillActive: 'border-[#FDE68A]/50 bg-amber-500/20 text-[#FDE68A] shadow-[0_0_20px_rgba(245,158,11,0.28)]',
+    ambientGlow: 'from-amber-500/30 via-yellow-500/15 to-orange-700/20',
   },
   {
     id: 'manager',
     path: '/manager-login',
     label: 'Manager',
     title: 'Manager Operations Login',
-    subtitle: 'Floor oversight, menu CRUD, stock & sales analytics',
+    tagline: 'Evening oversight — Inventory, menu curation & P&L',
     icon: LayoutGrid,
     allowedRoles: ['ADMIN', 'MANAGER'],
     demoUser: 'manager',
-    color: 'from-indigo-500 to-blue-600',
-    pillActive: 'border-indigo-500/50 bg-indigo-500/15 text-indigo-300',
+    btnGradient: 'from-[#F59E0B] via-[#EA580C] to-[#C2410C]',
+    pillActive: 'border-amber-400/50 bg-amber-600/20 text-amber-200 shadow-[0_0_20px_rgba(217,119,6,0.28)]',
+    ambientGlow: 'from-amber-400/25 via-orange-600/20 to-amber-900/20',
   },
   {
     id: 'waiter',
     path: '/waiter-login',
     label: 'Waiter POS',
     title: 'Waiter POS Terminal Login',
-    subtitle: 'Dining floor plan, table reservations & KOT ordering',
+    tagline: 'Ready for dinner rush — Dining floor & KOT routing',
     icon: ShoppingBag,
     allowedRoles: ['ADMIN', 'MANAGER', 'WAITER'],
     demoUser: 'waiter',
-    color: 'from-amber-500 to-orange-600',
-    pillActive: 'border-amber-500/50 bg-amber-500/15 text-amber-300',
+    btnGradient: 'from-[#F59E0B] to-[#EA580C]',
+    pillActive: 'border-amber-500/60 bg-amber-500/20 text-amber-200 shadow-[0_0_22px_rgba(245,158,11,0.32)]',
+    ambientGlow: 'from-amber-500/30 via-orange-500/20 to-amber-800/20',
   },
   {
     id: 'kitchen',
     path: '/kitchen-login',
     label: 'Kitchen KDS',
     title: 'Kitchen Display (KDS) Login',
-    subtitle: 'Live KOT queue, prep timers & low-stock kitchen alerts',
+    tagline: 'Fire on the pass — Live KOT queue & prep timers',
     icon: ChefHat,
     allowedRoles: ['ADMIN', 'MANAGER', 'KITCHEN'],
     demoUser: 'kitchen',
-    color: 'from-rose-500 to-red-600',
-    pillActive: 'border-rose-500/50 bg-rose-500/15 text-rose-300',
+    btnGradient: 'from-[#EA580C] via-[#DC2626] to-[#991B1B]',
+    pillActive: 'border-orange-400/60 bg-orange-600/25 text-orange-200 shadow-[0_0_22px_rgba(234,88,12,0.35)]',
+    ambientGlow: 'from-orange-500/35 via-red-600/20 to-amber-700/20',
   },
   {
     id: 'cashier',
     path: '/cashier-login',
     label: 'Cashier',
     title: 'Cashier & Billing Login',
-    subtitle: 'GST checkout, UPI/Card/Cash & 80mm thermal receipts',
+    tagline: 'Swift settlement — GST invoicing & 80mm thermal receipts',
     icon: CreditCard,
     allowedRoles: ['ADMIN', 'MANAGER', 'CASHIER'],
     demoUser: 'cashier',
-    color: 'from-emerald-500 to-teal-600',
-    pillActive: 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300',
+    btnGradient: 'from-[#D97706] via-[#B45309] to-[#EA580C]',
+    pillActive: 'border-emerald-400/45 bg-emerald-600/15 text-amber-200 shadow-[0_0_20px_rgba(16,185,129,0.22)]',
+    ambientGlow: 'from-amber-500/25 via-emerald-600/15 to-orange-700/20',
   },
   {
     id: 'customer',
     path: '/guest-login',
     label: 'Guest Portal',
     title: 'Guest Dining & Order Login',
-    subtitle: 'Digital menu, table booking, live tracking & reviews',
+    tagline: 'Atithi Devo Bhava — Reserve tables, dine & track live',
     icon: Sparkles,
     allowedRoles: ['CUSTOMER', 'ADMIN', 'MANAGER'],
     demoUser: 'customer',
-    color: 'from-sky-500 to-cyan-600',
-    pillActive: 'border-sky-500/50 bg-sky-500/15 text-sky-300',
+    btnGradient: 'from-[#F59E0B] via-[#EA580C] to-[#9F1239]',
+    pillActive: 'border-rose-400/50 bg-rose-900/35 text-[#FDE68A] shadow-[0_0_22px_rgba(190,18,60,0.3)]',
+    ambientGlow: 'from-rose-700/30 via-amber-500/20 to-rose-950/30',
   },
 ];
 
+const EMBER_PARTICLES = [
+  { left: '12%', bottom: '8%', size: 4, dur: '8s', delay: '0s' },
+  { left: '24%', bottom: '18%', size: 3, dur: '11s', delay: '1.5s' },
+  { left: '38%', bottom: '6%', size: 5, dur: '9.5s', delay: '3s' },
+  { left: '54%', bottom: '12%', size: 3, dur: '10s', delay: '0.8s' },
+  { left: '68%', bottom: '15%', size: 4, dur: '12s', delay: '2.2s' },
+  { left: '79%', bottom: '9%', size: 3, dur: '8.5s', delay: '4s' },
+  { left: '88%', bottom: '20%', size: 5, dur: '11.5s', delay: '1.1s' },
+  { left: '18%', bottom: '32%', size: 3, dur: '10.5s', delay: '5s' },
+  { left: '82%', bottom: '38%', size: 4, dur: '9s', delay: '2.8s' },
+];
+
+function MughalCornerMotif({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 180 180"
+      fill="none"
+      aria-hidden="true"
+      className={`pointer-events-none select-none ${className}`}
+    >
+      <path
+        d="M8 172 C8 85 45 35 172 8 M28 172 C28 100 60 56 172 28 M8 130 C35 110 55 85 68 55 C85 42 110 28 145 14"
+        stroke="#FDE68A"
+        strokeWidth="1"
+        strokeOpacity="0.45"
+      />
+      <path
+        d="M16 152 Q52 140 62 104 Q72 68 108 58 Q144 48 156 16"
+        stroke="#F59E0B"
+        strokeWidth="0.9"
+        strokeDasharray="3 4"
+        strokeOpacity="0.5"
+      />
+      <circle cx="52" cy="52" r="14" stroke="#FDE68A" strokeWidth="0.8" strokeOpacity="0.35" />
+      <path d="M52 34 L56 48 L70 52 L56 56 L52 70 L48 56 L34 52 L48 48 Z" stroke="#F59E0B" strokeWidth="0.8" strokeOpacity="0.45" />
+    </svg>
+  );
+}
+
+function MughalArchFrame() {
+  return (
+    <svg
+      viewBox="0 0 420 64"
+      fill="none"
+      aria-hidden="true"
+      className="pointer-events-none mx-auto mb-1 h-8 w-56 opacity-40"
+    >
+      <path
+        d="M10 56 H135 C158 56 176 42 190 22 C198 11 205 6 210 4 C215 6 222 11 230 22 C244 42 262 56 285 56 H410"
+        stroke="url(#mughalGold)"
+        strokeWidth="1.2"
+      />
+      <circle cx="210" cy="24" r="4" stroke="#FDE68A" strokeWidth="1" />
+      <defs>
+        <linearGradient id="mughalGold" x1="10" y1="30" x2="410" y2="30" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#F59E0B" stopOpacity="0" />
+          <stop offset="0.35" stopColor="#F59E0B" stopOpacity="0.7" />
+          <stop offset="0.5" stopColor="#FDE68A" stopOpacity="1" />
+          <stop offset="0.65" stopColor="#F59E0B" stopOpacity="0.7" />
+          <stop offset="1" stopColor="#F59E0B" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
 function resolvePortalFromPath(pathname) {
-  return LOGIN_PORTALS.find((p) => p.path === pathname) || LOGIN_PORTALS[2]; // default to Waiter/Main or Admin
+  return LOGIN_PORTALS.find((p) => p.path === pathname) || LOGIN_PORTALS[2];
 }
 
 export function LoginScreen({ onAuthSuccess }) {
@@ -163,27 +236,75 @@ export function LoginScreen({ onAuthSuccess }) {
   const PortalIcon = activePortal.icon;
 
   return (
-    <div className="bg-hospitality-canvas relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-10 text-zinc-100">
-      <div className="animate-aurora pointer-events-none absolute -top-36 left-1/2 h-[28rem] w-[44rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-amber-500/30 via-orange-500/20 to-rose-500/25 blur-[130px]" />
-      <div className="animate-aurora-alt pointer-events-none absolute -bottom-32 right-10 h-80 w-80 rounded-full bg-violet-600/20 blur-[120px]" />
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#120D0A] px-4 py-10 text-amber-50">
+      {/* Ambient fine-dining photo with slow pan + deep espresso radial vignette */}
+      <div
+        className="animate-ken-burns pointer-events-none fixed inset-0 bg-cover bg-center opacity-35"
+        style={{ backgroundImage: "url('/images/darbar-dining-bg.jpg')" }}
+      />
+      <div
+        className="pointer-events-none fixed inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 42%, rgba(18, 13, 10, 0.45) 0%, rgba(18, 13, 10, 0.85) 62%, rgba(12, 8, 6, 0.97) 100%)',
+        }}
+      />
 
-      <div className="animate-fade-up relative w-full max-w-2xl">
+      {/* Role-reactive warm ambient glow */}
+      <div
+        className={`animate-aurora pointer-events-none fixed -top-36 left-1/2 h-[30rem] w-[46rem] -translate-x-1/2 rounded-full bg-gradient-to-r ${activePortal.ambientGlow} blur-[140px] transition-all duration-700`}
+      />
+      <div className="animate-aurora-alt pointer-events-none fixed -bottom-32 right-8 h-80 w-80 rounded-full bg-[#EA580C]/20 blur-[130px]" />
+
+      {/* Mughal geometric filigree motifs (5-7% opacity) */}
+      <MughalCornerMotif className="fixed left-0 top-0 h-56 w-56 opacity-[0.07]" />
+      <MughalCornerMotif className="fixed bottom-0 right-0 h-56 w-56 rotate-180 opacity-[0.07]" />
+
+      {/* Floating warm golden ember / spice dust particles */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden">
+        {EMBER_PARTICLES.map((p, idx) => (
+          <span
+            key={idx}
+            className="ember-particle"
+            style={{
+              left: p.left,
+              bottom: p.bottom,
+              width: `${p.size}px`,
+              height: `${p.size}px`,
+              '--dur': p.dur,
+              '--delay': p.delay,
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="animate-fade-up relative z-10 w-full max-w-2xl">
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 text-white shadow-xl shadow-amber-500/30 ring-4 ring-amber-500/15">
+          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FDE68A] via-[#F59E0B] to-[#EA580C] text-[#120D0A] shadow-[0_0_32px_rgba(245,158,11,0.45)] ring-4 ring-amber-500/20">
             <UtensilsCrossed className="h-7 w-7" />
           </div>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-white">
+
+          <MughalArchFrame />
+
+          <h1 className="font-display bg-gradient-to-r from-[#FDE68A] via-[#F59E0B] to-[#EA580C] bg-clip-text text-4xl font-extrabold tracking-wide text-transparent drop-shadow-sm sm:text-[42px]">
             Darbar-e-Khaas
           </h1>
-          <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+          <p className="font-serif-italic mt-1 text-xs italic tracking-wider text-amber-200/75">
+            Royal Indian Dining &amp; Culinary Craft
+          </p>
+
+          <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-[#1E1611]/75 px-3.5 py-1.5 text-[11px] font-semibold text-amber-100/90 shadow-lg backdrop-blur-md">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-80" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-emerald-400 to-[#FDE68A] shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
             </span>
-            Live Hospitality OS · Select your portal to sign in
+            <span>Live Hospitality OS</span>
+            <span className="text-amber-500/50">·</span>
+            <span className="text-amber-200/80">Connaught Place</span>
           </div>
         </div>
 
+        {/* Interactive Role Selector Tabs */}
         <div className="mb-5 flex flex-wrap items-center justify-center gap-2">
           {LOGIN_PORTALS.map((portal) => {
             const Icon = portal.icon;
@@ -193,10 +314,10 @@ export function LoginScreen({ onAuthSuccess }) {
                 key={portal.id}
                 type="button"
                 onClick={() => selectPortal(portal)}
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition-all duration-300 active:scale-[0.97] ${
                   isSelected
-                    ? portal.pillActive
-                    : 'border-white/10 bg-zinc-950/80 text-zinc-400 hover:border-white/20 hover:text-white'
+                    ? `${portal.pillActive} -translate-y-0.5`
+                    : 'border-amber-500/15 bg-[#1E1611]/70 text-amber-100/65 backdrop-blur-md hover:-translate-y-0.5 hover:border-amber-400/40 hover:text-[#FDE68A] hover:shadow-[0_0_16px_rgba(245,158,11,0.2)]'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -206,28 +327,38 @@ export function LoginScreen({ onAuthSuccess }) {
           })}
         </div>
 
-        <div className="glass-panel mx-auto max-w-md rounded-3xl p-7">
-          <div className="mb-5 flex items-center gap-3 border-b border-white/10 pb-4">
+        {/* Warm Frosted Espresso Glassmorphic Login Card */}
+        <div className="relative mx-auto max-w-md overflow-hidden rounded-3xl border border-amber-500/20 bg-[#1E1611]/75 p-7 shadow-[0_28px_60px_-15px_rgba(0,0,0,0.9),0_0_40px_-15px_rgba(245,158,11,0.25)] backdrop-blur-xl">
+          {/* Champagne-gold top-edge highlight */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FDE68A]/70 to-transparent" />
+          <MughalCornerMotif className="pointer-events-none absolute -right-4 -top-4 h-24 w-24 rotate-90 opacity-[0.06]" />
+
+          <div className="mb-5 flex items-center gap-3.5 border-b border-amber-500/15 pb-4">
             <div
-              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${activePortal.color} text-white shadow-lg`}
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${activePortal.btnGradient} text-white shadow-lg shadow-amber-500/25`}
             >
               <PortalIcon className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-base font-extrabold text-white">{activePortal.title}</h2>
-              <p className="text-[11px] text-zinc-400">{activePortal.subtitle}</p>
+              <h2 className="text-base font-extrabold tracking-tight text-amber-50">
+                {activePortal.title}
+              </h2>
+              <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-amber-200/75">
+                <Flame className="h-3 w-3 text-[#F59E0B]" />
+                {activePortal.tagline}
+              </p>
             </div>
           </div>
 
           {activePortal.id === 'customer' && (
-            <div className="mb-5 grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-black/60 p-1.5">
+            <div className="mb-5 grid grid-cols-2 gap-1.5 rounded-2xl border border-amber-500/15 bg-[#120D0A]/80 p-1.5">
               <button
                 type="button"
                 onClick={() => { setMode('login'); setError(''); }}
                 className={`rounded-xl py-2 text-xs font-bold transition ${
                   mode === 'login'
-                    ? 'bg-gradient-to-r from-sky-500 to-cyan-600 text-white shadow'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'bg-gradient-to-r from-[#F59E0B] to-[#EA580C] text-white shadow'
+                    : 'text-amber-100/60 hover:text-amber-100'
                 }`}
               >
                 Guest Sign In
@@ -237,8 +368,8 @@ export function LoginScreen({ onAuthSuccess }) {
                 onClick={() => { setMode('register'); setError(''); }}
                 className={`rounded-xl py-2 text-xs font-bold transition ${
                   mode === 'register'
-                    ? 'bg-gradient-to-r from-sky-500 to-cyan-600 text-white shadow'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'bg-gradient-to-r from-[#F59E0B] to-[#EA580C] text-white shadow'
+                    : 'text-amber-100/60 hover:text-amber-100'
                 }`}
               >
                 Create Account
@@ -247,7 +378,7 @@ export function LoginScreen({ onAuthSuccess }) {
           )}
 
           {error && (
-            <div className="mb-4 rounded-2xl border border-rose-500/40 bg-rose-950/60 px-4 py-3 text-xs font-semibold text-rose-200">
+            <div className="mb-4 rounded-2xl border border-rose-500/40 bg-rose-950/70 px-4 py-3 text-xs font-semibold text-rose-200">
               {error}
             </div>
           )}
@@ -256,7 +387,7 @@ export function LoginScreen({ onAuthSuccess }) {
             {mode === 'register' && activePortal.id === 'customer' && (
               <>
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-zinc-300">
+                  <label className="mb-1.5 block text-xs font-semibold text-amber-100/85">
                     Full Name
                   </label>
                   <input
@@ -268,7 +399,7 @@ export function LoginScreen({ onAuthSuccess }) {
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-zinc-300">
+                  <label className="mb-1.5 block text-xs font-semibold text-amber-100/85">
                     Phone Number
                   </label>
                   <input
@@ -282,7 +413,7 @@ export function LoginScreen({ onAuthSuccess }) {
             )}
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-zinc-300">
+              <label className="mb-1.5 block text-xs font-semibold text-amber-100/85">
                 Username
               </label>
               <input
@@ -296,7 +427,7 @@ export function LoginScreen({ onAuthSuccess }) {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-zinc-300">
+              <label className="mb-1.5 block text-xs font-semibold text-amber-100/85">
                 Password
               </label>
               <div className="relative">
@@ -312,7 +443,7 @@ export function LoginScreen({ onAuthSuccess }) {
                 <button
                   type="button"
                   onClick={() => setShowPassword((s) => !s)}
-                  className="absolute right-3 top-2.5 text-zinc-500 hover:text-zinc-200"
+                  className="absolute right-3 top-2.5 text-amber-200/50 hover:text-[#FDE68A]"
                   aria-label="Toggle password visibility"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -323,11 +454,11 @@ export function LoginScreen({ onAuthSuccess }) {
             <button
               type="submit"
               disabled={loading}
-              className={`mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r ${activePortal.color} py-3 text-sm font-bold text-white shadow-lg transition hover:brightness-110 disabled:opacity-50`}
+              className={`btn-royal-sheen mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r ${activePortal.btnGradient} py-3 text-sm font-bold text-white shadow-[0_10px_28px_-6px_rgba(234,88,12,0.55)] transition-all duration-200 hover:brightness-110 active:scale-[0.98] disabled:opacity-50`}
             >
               {mode === 'login' ? <KeyRound className="h-4 w-4" /> : <UserPlus className="h-4 w-4" />}
               {loading
-                ? 'Authenticating...'
+                ? 'Entering Darbar...'
                 : mode === 'login'
                 ? `Sign In to ${activePortal.label}`
                 : 'Create Guest Account'}
@@ -335,30 +466,30 @@ export function LoginScreen({ onAuthSuccess }) {
           </form>
 
           {mode === 'login' && (
-            <div className="mt-5 border-t border-white/10 pt-4">
+            <div className="mt-5 border-t border-amber-500/15 pt-4">
               <button
                 type="button"
                 onClick={() => setShowHints((s) => !s)}
-                className="flex w-full items-center justify-between text-xs font-medium text-zinc-400 hover:text-zinc-200"
+                className="flex w-full items-center justify-between text-xs font-medium text-amber-200/70 hover:text-[#FDE68A]"
               >
                 <span>Need demo login credentials for {activePortal.label}?</span>
                 <ChevronDown className={`h-3.5 w-3.5 transition-transform ${showHints ? 'rotate-180' : ''}`} />
               </button>
 
               {showHints && (
-                <div className="mt-3 flex items-center justify-between rounded-2xl border border-white/10 bg-black/60 p-3 text-xs">
+                <div className="mt-3 flex items-center justify-between rounded-2xl border border-amber-500/20 bg-[#120D0A]/80 p-3 text-xs">
                   <div>
-                    <div className="text-zinc-400">
-                      User: <code className="font-mono text-white">{activePortal.demoUser}</code>
+                    <div className="text-amber-100/70">
+                      User: <code className="font-mono text-[#FDE68A]">{activePortal.demoUser}</code>
                     </div>
-                    <div className="text-zinc-400">
-                      Pass: <code className="font-mono text-amber-300">password123</code>
+                    <div className="text-amber-100/70">
+                      Pass: <code className="font-mono text-[#F59E0B]">password123</code>
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={autofillCurrentPortal}
-                    className="rounded-xl border border-white/15 bg-zinc-900 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-zinc-800"
+                    className="rounded-xl border border-amber-500/30 bg-amber-500/15 px-3 py-1.5 text-[11px] font-bold text-[#FDE68A] transition hover:bg-amber-500/25 active:scale-[0.97]"
                   >
                     Autofill
                   </button>
@@ -368,9 +499,9 @@ export function LoginScreen({ onAuthSuccess }) {
           )}
         </div>
 
-        <div className="mt-5 flex items-center justify-center gap-2 text-[11px] text-zinc-500">
-          <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
-          Route: <code className="font-mono text-zinc-400">{activePortal.path}</code> · JWT &amp; RBAC Protected
+        <div className="mt-5 flex items-center justify-center gap-2 text-[11px] text-amber-200/60">
+          <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+          Route: <code className="font-mono text-[#FDE68A]/80">{activePortal.path}</code> · JWT &amp; RBAC Protected
         </div>
       </div>
     </div>
