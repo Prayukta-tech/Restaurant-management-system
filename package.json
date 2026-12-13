@@ -7,7 +7,7 @@
   },
   "description": "3-Tier Full-Stack Restaurant Management System with React, Tailwind CSS, Express, Socket.io, PostgreSQL (Drizzle ORM), RBAC, KDS, GST Billing, and Inventory Automation.",
   "scripts": {
-    "install:all": "npm --prefix server install && npm --prefix client install",
+    "install:all": "npm --prefix server install && npm --prefix client install --include=dev",
     "db:generate": "npm --prefix server run db:generate",
     "db:migrate": "npm --prefix server run db:migrate",
     "db:seed": "npm --prefix server run db:seed",
