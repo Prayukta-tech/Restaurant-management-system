@@ -20,7 +20,12 @@ const migrationsFolder = path.resolve(__dirname, '..', '..', 'drizzle');
  */
 export async function createDbConnection({ databaseUrl = process.env.DATABASE_URL, dataDir = defaultPgDataDir } = {}) {
   if (databaseUrl) {
-    const pool = new pg.Pool({ connectionString: databaseUrl });
+    const needsSsl =
+      /render\.com|neon\.tech|supabase\.co|sslmode=require/i.test(databaseUrl);
+    const pool = new pg.Pool({
+      connectionString: databaseUrl,
+      ...(needsSsl ? { ssl: { rejectUnauthorized: false } } : {}),
+    });
     const db = drizzlePg(pool, { schema });
     return {
       db,

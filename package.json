@@ -2,6 +2,9 @@
   "name": "restaurant-management-system",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "description": "3-Tier Full-Stack Restaurant Management System with React, Tailwind CSS, Express, Socket.io, PostgreSQL (Drizzle ORM), RBAC, KDS, GST Billing, and Inventory Automation.",
   "scripts": {
     "install:all": "npm --prefix server install && npm --prefix client install",
